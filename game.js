@@ -1,5 +1,6 @@
 import * as THREE from "three";
 
+
 // =====================================================
 // BUGATTI CHIRON CITY DRIVE
 // FULL GAME - PART 1
@@ -12,18 +13,18 @@ scene.fog = new THREE.Fog(0x82b7e8, 180, 1100);
 
 // CAMERA
 const camera = new THREE.PerspectiveCamera(
-    65,
-    window.innerWidth / window.innerHeight,
-    0.1,
-    1800
+65,
+window.innerWidth / window.innerHeight,
+0.1,
+1800
 );
 
 camera.position.set(0, 6, 1);
 
 // RENDERER
 const renderer = new THREE.WebGLRenderer({
-    antialias: false,
-    powerPreference: "high-performance"
+antialias: false,
+powerPreference: "high-performance"
 });
 
 renderer.setSize(window.innerWidth, window.innerHeight);
@@ -37,16 +38,16 @@ document.body.appendChild(renderer.domElement);
 
 // LIGHTING
 const hemiLight = new THREE.HemisphereLight(
-    0xffffff,
-    0x557755,
-    1.5
+0xffffff,
+0x557755,
+1.5
 );
 
 scene.add(hemiLight);
 
 const sun = new THREE.DirectionalLight(
-    0xffffff,
-    1.4
+0xffffff,
+1.4
 );
 
 sun.position.set(100, 200, 100);
@@ -54,7 +55,7 @@ scene.add(sun);
 
 // MATERIALS
 function makeMaterial(color) {
-    return new THREE.MeshLambertMaterial({ color });
+return new THREE.MeshLambertMaterial({ color });
 }
 
 const grassMat = makeMaterial(0x90ee90);
@@ -63,7 +64,7 @@ const whiteMat = makeMaterial(0xffffff);
 const yellowMat = makeMaterial(0xffd900);
 
 function random(min, max) {
-    return Math.random() * (max - min) + min;
+return Math.random() * (max - min) + min;
 }
 
 // ROAD POSITIONS
@@ -74,8 +75,8 @@ const roadPositions = [-600, -300, 0, 300, 600];
 // =====================================================
 
 const ground = new THREE.Mesh(
-    new THREE.PlaneGeometry(3200, 3200),
-    grassMat
+new THREE.PlaneGeometry(3200, 3200),
+grassMat
 );
 
 ground.rotation.x = -Math.PI / 2;
@@ -89,46 +90,46 @@ scene.add(ground);
 
 for (const x of roadPositions) {
 
-    const road = new THREE.Mesh(
-        new THREE.BoxGeometry(28, 0.05, 1500),
-        roadMat
-    );
+const road = new THREE.Mesh(
+new THREE.BoxGeometry(28, 0.05, 1500),
+roadMat
+);
 
-    road.position.set(x, 0, 0);
-    scene.add(road);
+road.position.set(x, 0, 0);
+scene.add(road);
 
-    for (let z = -740; z < 740; z += 30) {
+for (let z = -740; z < 740; z += 30) {
 
-        const line = new THREE.Mesh(
-            new THREE.BoxGeometry(1, 0.06, 10),
-            yellowMat
-        );
+const line = new THREE.Mesh(
+new THREE.BoxGeometry(1, 0.06, 10),
+yellowMat
+);
 
-        line.position.set(x, 0.06, z);
-        scene.add(line);
-    }
+line.position.set(x, 0.06, z);
+scene.add(line);
+}
 }
 
 for (const z of roadPositions) {
 
-    const road = new THREE.Mesh(
-        new THREE.BoxGeometry(1500, 0.05, 28),
-        roadMat
-    );
+const road = new THREE.Mesh(
+new THREE.BoxGeometry(1500, 0.05, 28),
+roadMat
+);
 
-    road.position.set(0, 0, z);
-    scene.add(road);
+road.position.set(0, 0, z);
+scene.add(road);
 
-    for (let x = -740; x < 740; x += 30) {
+for (let x = -740; x < 740; x += 30) {
 
-        const line = new THREE.Mesh(
-            new THREE.BoxGeometry(10, 0.06, 1),
-            whiteMat
-        );
+const line = new THREE.Mesh(
+new THREE.BoxGeometry(10, 0.06, 1),
+whiteMat
+);
 
-        line.position.set(x, 0.06, z);
-        scene.add(line);
-    }
+line.position.set(x, 0.06, z);
+scene.add(line);
+}
 }
 
 // =====================================================
@@ -137,37 +138,37 @@ for (const z of roadPositions) {
 
 function createZebra(x, z, horizontal) {
 
-    for (let i = 0; i < 9; i++) {
+for (let i = 0; i < 9; i++) {
 
-        const stripe = new THREE.Mesh(
-            new THREE.BoxGeometry(
-                horizontal ? 1.5 : 0.8,
-                0.07,
-                horizontal ? 0.8 : 1.5
-            ),
-            whiteMat
-        );
+const stripe = new THREE.Mesh(
+new THREE.BoxGeometry(
+horizontal ? 1.5 : 0.8,
+0.07,
+horizontal ? 0.8 : 1.5
+),
+whiteMat
+);
 
-        stripe.position.set(
-            horizontal ? x - 6 + i * 1.5 : x,
-            0.08,
-            horizontal ? z : z - 6 + i * 1.5
-        );
+stripe.position.set(
+horizontal ? x - 6 + i * 1.5 : x,
+0.08,
+horizontal ? z : z - 6 + i * 1.5
+);
 
-        scene.add(stripe);
-    }
+scene.add(stripe);
+}
 }
 
 for (const x of roadPositions) {
 
-    for (const z of roadPositions) {
+for (const z of roadPositions) {
 
-        createZebra(x - 17, z, false);
-        createZebra(x + 17, z, false);
+createZebra(x - 17, z, false);
+createZebra(x + 17, z, false);
 
-        createZebra(x, z - 17, true);
-        createZebra(x, z + 17, true);
-    }
+createZebra(x, z - 17, true);
+createZebra(x, z + 17, true);
+}
 }
 
 // =====================================================
@@ -184,8 +185,8 @@ const glassMat = makeMaterial(0x102840);
 
 // BODY
 const carBody = new THREE.Mesh(
-    new THREE.BoxGeometry(3.2, 0.75, 6.2),
-    blueMat
+new THREE.BoxGeometry(3.2, 0.75, 6.2),
+blueMat
 );
 
 carBody.position.y = 0.8;
@@ -193,8 +194,8 @@ car.add(carBody);
 
 // ROOF
 const roof = new THREE.Mesh(
-    new THREE.BoxGeometry(2.45, 0.65, 2.8),
-    blueMat
+new THREE.BoxGeometry(2.45, 0.65, 2.8),
+blueMat
 );
 
 // =====================================================
@@ -205,40 +206,40 @@ let selectedCar = "bugatti";
 
 function selectCar(type) {
 
-    selectedCar = type;
+selectedCar = type;
 
-    // RESET CAR SIZE
-    carBody.scale.set(1, 1, 1);
-    roof.scale.set(1, 1, 1);
+// RESET CAR SIZE
+carBody.scale.set(1, 1, 1);
+roof.scale.set(1, 1, 1);
 
-    if (type === "bugatti") {
+if (type === "bugatti") {
 
-        blueMat.color.setHex(0x0875e8);
+blueMat.color.setHex(0x0875e8);
 
-        carBody.scale.set(1, 1, 1);
-        roof.scale.set(1, 1, 1);
+carBody.scale.set(1, 1, 1);
+roof.scale.set(1, 1, 1);
 
-    }
+}
 
-    else if (type === "lamborghini") {
+else if (type === "lamborghini") {
 
-        blueMat.color.setHex(0xffcc00);
+blueMat.color.setHex(0xffcc00);
 
-        carBody.scale.set(1.02, 1, 1.03);
-        roof.scale.set(0.88, 0.85, 0.75);
+carBody.scale.set(1.02, 1, 1.03);
+roof.scale.set(0.88, 0.85, 0.75);
 
-    }
+}
 
-    else if (type === "ferrari") {
+else if (type === "ferrari") {
 
-        blueMat.color.setHex(0xe60000);
+blueMat.color.setHex(0xe60000);
 
-        carBody.scale.set(0.98, 0.95, 0.94);
-        roof.scale.set(0.90, 0.90, 0.85);
+carBody.scale.set(0.98, 0.95, 0.94);
+roof.scale.set(0.90, 0.90, 0.85);
 
-    }
+}
 
-    console.log("Selected car:", selectedCar);
+console.log("Selected car:", selectedCar);
 }
 
 window.selectCar = selectCar;
@@ -248,8 +249,8 @@ car.add(roof);
 
 // FRONT GLASS
 const frontGlass = new THREE.Mesh(
-    new THREE.BoxGeometry(2.15, 0.45, 0.08),
-    glassMat
+new THREE.BoxGeometry(2.15, 0.45, 0.08),
+glassMat
 );
 
 frontGlass.position.set(0, 1.38, -1.18);
@@ -257,8 +258,8 @@ car.add(frontGlass);
 
 // REAR GLASS
 const rearGlass = new THREE.Mesh(
-    new THREE.BoxGeometry(2.15, 0.45, 0.08),
-    glassMat
+new THREE.BoxGeometry(2.15, 0.45, 0.08),
+glassMat
 );
 
 rearGlass.position.set(0, 1.38, 1.65);
@@ -269,15 +270,15 @@ const headlightMeshes = [];
 
 for (const x of [-1.05, 1.05]) {
 
-    const light = new THREE.Mesh(
-        new THREE.BoxGeometry(0.65, 0.18, 0.08),
-        new THREE.MeshBasicMaterial({ color: 0xffffff })
-    );
+const light = new THREE.Mesh(
+new THREE.BoxGeometry(0.65, 0.18, 0.08),
+new THREE.MeshBasicMaterial({ color: 0xffffff })
+);
 
-    light.position.set(x, 0.85, -3.12);
+light.position.set(x, 0.85, -3.12);
 
-    car.add(light);
-    headlightMeshes.push(light);
+car.add(light);
+headlightMeshes.push(light);
 }
 
 // BRAKE LIGHTS
@@ -285,39 +286,39 @@ const brakeLightMeshes = [];
 
 for (const x of [-0.9, 0.9]) {
 
-    const light = new THREE.Mesh(
-        new THREE.BoxGeometry(0.8, 0.15, 0.08),
-        new THREE.MeshBasicMaterial({ color: 0xff1111 })
-    );
+const light = new THREE.Mesh(
+new THREE.BoxGeometry(0.8, 0.15, 0.08),
+new THREE.MeshBasicMaterial({ color: 0xff1111 })
+);
 
-    light.position.set(x, 0.85, 3.12);
+light.position.set(x, 0.85, 3.12);
 
-    car.add(light);
-    brakeLightMeshes.push(light);
+car.add(light);
+brakeLightMeshes.push(light);
 }
 
 // WHEELS
 const wheels = [];
 
 const wheelGeometry = new THREE.CylinderGeometry(
-    0.48,
-    0.48,
-    0.35,
-    12
+0.48,
+0.48,
+0.35,
+12
 );
 
 function addWheel(x, z) {
 
-    const wheel = new THREE.Mesh(
-        wheelGeometry,
-        blackMat
-    );
+const wheel = new THREE.Mesh(
+wheelGeometry,
+blackMat
+);
 
-    wheel.rotation.z = Math.PI / 2;
-    wheel.position.set(x, 0.48, z);
+wheel.rotation.z = Math.PI / 2;
+wheel.position.set(x, 0.48, z);
 
-    car.add(wheel);
-    wheels.push(wheel);
+car.add(wheel);
+wheels.push(wheel);
 }
 
 addWheel(-1.65, -1.9);
@@ -342,15 +343,15 @@ const keys = {};
 // =====================================================
 
 const headlight1 = new THREE.PointLight(
-    0xffffff,
-    2.2,
-    95
+0xffffff,
+2.2,
+95
 );
 
 const headlight2 = new THREE.PointLight(
-    0xffffff,
-    2.2,
-    95
+0xffffff,
+2.2,
+95
 );
 
 headlight1.position.set(-1, 1, -3.5);
@@ -363,14 +364,14 @@ let headlightsOn = true;
 
 function toggleHeadlights() {
 
-    headlightsOn = !headlightsOn;
+headlightsOn = !headlightsOn;
 
-    headlight1.visible = headlightsOn;
-    headlight2.visible = headlightsOn;
+headlight1.visible = headlightsOn;
+headlight2.visible = headlightsOn;
 
-    headlightMeshes.forEach(light => {
-        light.visible = headlightsOn;
-    });
+headlightMeshes.forEach(light => {
+light.visible = headlightsOn;
+});
 }
 
 // =====================================================
@@ -380,109 +381,109 @@ function toggleHeadlights() {
 const solidObjects = [];
 
 function createBuilding(
-    x,
-    z,
-    width,
-    height,
-    depth,
-    color
+x,
+z,
+width,
+height,
+depth,
+color
 ) {
 
-    const building = new THREE.Mesh(
-        new THREE.BoxGeometry(width, height, depth),
-        makeMaterial(color)
-    );
+const building = new THREE.Mesh(
+new THREE.BoxGeometry(width, height, depth),
+makeMaterial(color)
+);
 
-    building.position.set(x, height / 2, z);
+building.position.set(x, height / 2, z);
 
-    scene.add(building);
+scene.add(building);
 
-    solidObjects.push({
-        x,
-        z,
-        width,
-        depth
-    });
+solidObjects.push({
+x,
+z,
+width,
+depth
+});
 
-    const roofMesh = new THREE.Mesh(
-        new THREE.BoxGeometry(
-            width + 1,
-            1,
-            depth + 1
-        ),
-        makeMaterial(0x444444)
-    );
+const roofMesh = new THREE.Mesh(
+new THREE.BoxGeometry(
+width + 1,
+1,
+depth + 1
+),
+makeMaterial(0x444444)
+);
 
-    roofMesh.position.set(x, height + 0.5, z);
+roofMesh.position.set(x, height + 0.5, z);
 
-    scene.add(roofMesh);
+scene.add(roofMesh);
 }
 
 // BUILDINGS
 const buildingColors = [
-    0xe0e0e0,
-    0xc8d6e5,
-    0xf5d7b2,
-    0xd5d8dc,
-    0xbfc9ca,
-    0xf0f3f4,
-    0xd7bde2
+0xe0e0e0,
+0xc8d6e5,
+0xf5d7b2,
+0xd5d8dc,
+0xbfc9ca,
+0xf0f3f4,
+0xd7bde2
 ];
 
 for (let x = -720; x <= 720; x += 80) {
 
-    for (let z = -720; z <= 720; z += 80) {
+for (let z = -720; z <= 720; z += 80) {
 
-        let nearRoad = false;
+let nearRoad = false;
 
-        for (const road of roadPositions) {
+for (const road of roadPositions) {
 
-            if (
-                Math.abs(x - road) < 48 ||
-                Math.abs(z - road) < 48
-            ) {
-                nearRoad = true;
-                break;
-            }
-        }
+if (
+Math.abs(x - road) < 48 ||
+Math.abs(z - road) < 48
+) {
+nearRoad = true;
+break;
+}
+}
 
-        if (nearRoad) continue;
+if (nearRoad) continue;
 
-        const color = buildingColors[
-            Math.floor(Math.random() * buildingColors.length)
-        ];
+const color = buildingColors[
+Math.floor(Math.random() * buildingColors.length)
+];
 
-        createBuilding(
-            x + random(-8, 8),
-            z + random(-8, 8),
-            random(35, 55),
-            random(20, 100),
-            random(35, 55),
-            color
-        );
-    }
+createBuilding(
+x + random(-8, 8),
+z + random(-8, 8),
+random(35, 55),
+random(20, 100),
+random(35, 55),
+color
+);
+}
 }
 
 // SHOPS
 function createShop(x, z, color) {
 
-    createBuilding(
-        x,
-        z,
-        52,
-        16,
-        36,
-        color
-    );
+createBuilding(
+x,
+z,
+52,
+16,
+36,
+color
+);
 
-    const sign = new THREE.Mesh(
-        new THREE.BoxGeometry(32, 5, 1),
-        new THREE.MeshBasicMaterial({ color })
-    );
+const sign = new THREE.Mesh(
+new THREE.BoxGeometry(32, 5, 1),
+new THREE.MeshBasicMaterial({ color })
+);
 
-    sign.position.set(x, 13, z + 18.7);
+sign.position.set(x, 13, z + 18.7);
 
-    scene.add(sign);
+scene.add(sign);
 }
 
 createShop(-100, -100, 0x27ae60);
@@ -496,57 +497,57 @@ createShop(100, 100, 0x8e44ad);
 
 function createTree(x, z) {
 
-    const trunk = new THREE.Mesh(
-        new THREE.CylinderGeometry(1, 1.5, 8, 8),
-        makeMaterial(0x795548)
-    );
+const trunk = new THREE.Mesh(
+new THREE.CylinderGeometry(1, 1.5, 8, 8),
+makeMaterial(0x795548)
+);
 
-    trunk.position.set(x, 4, z);
-    scene.add(trunk);
+trunk.position.set(x, 4, z);
+scene.add(trunk);
 
-    const leaves = new THREE.Mesh(
-        new THREE.SphereGeometry(5, 8, 6),
-        makeMaterial(0x16852b)
-    );
+const leaves = new THREE.Mesh(
+new THREE.SphereGeometry(5, 8, 6),
+makeMaterial(0x16852b)
+);
 
-    leaves.position.set(x, 10, z);
-    scene.add(leaves);
+leaves.position.set(x, 10, z);
+scene.add(leaves);
 
-    solidObjects.push({
-        x,
-        z,
-        width: 5,
-        depth: 5
-    });
+solidObjects.push({
+x,
+z,
+width: 5,
+depth: 5
+});
 }
 
 for (let i = 0; i < 90; i++) {
 
-    const x = random(-700, 700);
-    const z = random(-700, 700);
+const x = random(-700, 700);
+const z = random(-700, 700);
 
-    let nearRoad = false;
+let nearRoad = false;
 
-    for (const road of roadPositions) {
+for (const road of roadPositions) {
 
-        if (
-            Math.abs(x - road) < 38 ||
-            Math.abs(z - road) < 38
-        ) {
-            nearRoad = true;
-        }
-    }
+if (
+Math.abs(x - road) < 38 ||
+Math.abs(z - road) < 38
+) {
+nearRoad = true;
+}
+}
 
-    if (
-        Math.abs(x) < 25 &&
-        Math.abs(z - 80) < 25
-    ) {
-        nearRoad = true;
-    }
+if (
+Math.abs(x) < 25 &&
+Math.abs(z - 80) < 25
+) {
+nearRoad = true;
+}
 
-    if (!nearRoad) {
-        createTree(x, z);
-    }
+if (!nearRoad) {
+createTree(x, z);
+}
 }
 // =====================================================
 // PART 2 - PEDESTRIANS
@@ -556,222 +557,222 @@ const pedestrians = [];
 
 function createPedestrian(x, z) {
 
-    const person = new THREE.Group();
+const person = new THREE.Group();
 
-    const skinColors = [
-        0xf1c27d,
-        0xd2a679,
-        0x8d5524,
-        0xffdbac
-    ];
+const skinColors = [
+0xf1c27d,
+0xd2a679,
+0x8d5524,
+0xffdbac
+];
 
-    const shirtColors = [
-        0xe74c3c,
-        0x3498db,
-        0xf1c40f,
-        0x8e44ad,
-        0x2ecc71,
-        0xffffff
-    ];
+const shirtColors = [
+0xe74c3c,
+0x3498db,
+0xf1c40f,
+0x8e44ad,
+0x2ecc71,
+0xffffff
+];
 
-    const skinColor = skinColors[
-        Math.floor(Math.random() * skinColors.length)
-    ];
+const skinColor = skinColors[
+Math.floor(Math.random() * skinColors.length)
+];
 
-    const shirtColor = shirtColors[
-        Math.floor(Math.random() * shirtColors.length)
-    ];
+const shirtColor = shirtColors[
+Math.floor(Math.random() * shirtColors.length)
+];
 
-    // HEAD
-    const head = new THREE.Mesh(
-        new THREE.SphereGeometry(0.55, 8, 6),
-        makeMaterial(skinColor)
-    );
+// HEAD
+const head = new THREE.Mesh(
+new THREE.SphereGeometry(0.55, 8, 6),
+makeMaterial(skinColor)
+);
 
-    head.position.y = 4.2;
-    person.add(head);
+head.position.y = 4.2;
+person.add(head);
 
-    // BODY
-    const body = new THREE.Mesh(
-        new THREE.BoxGeometry(1, 2, 0.65),
-        makeMaterial(shirtColor)
-    );
+// BODY
+const body = new THREE.Mesh(
+new THREE.BoxGeometry(1, 2, 0.65),
+makeMaterial(shirtColor)
+);
 
-    body.position.y = 2.7;
-    person.add(body);
+body.position.y = 2.7;
+person.add(body);
 
-    // ARMS
-    const armGeometry = new THREE.BoxGeometry(
-        0.3, 1.5, 0.35
-    );
+// ARMS
+const armGeometry = new THREE.BoxGeometry(
+0.3, 1.5, 0.35
+);
 
-    const leftArm = new THREE.Mesh(
-        armGeometry,
-        makeMaterial(skinColor)
-    );
+const leftArm = new THREE.Mesh(
+armGeometry,
+makeMaterial(skinColor)
+);
 
-    leftArm.position.set(-0.7, 2.8, 0);
-    person.add(leftArm);
+leftArm.position.set(-0.7, 2.8, 0);
+person.add(leftArm);
 
-    const rightArm = new THREE.Mesh(
-        armGeometry,
-        makeMaterial(skinColor)
-    );
+const rightArm = new THREE.Mesh(
+armGeometry,
+makeMaterial(skinColor)
+);
 
-    rightArm.position.set(0.7, 2.8, 0);
-    person.add(rightArm);
+rightArm.position.set(0.7, 2.8, 0);
+person.add(rightArm);
 
-    // LEGS
-    const legGeometry = new THREE.BoxGeometry(
-        0.35, 1.5, 0.4
-    );
+// LEGS
+const legGeometry = new THREE.BoxGeometry(
+0.35, 1.5, 0.4
+);
 
-    const legMaterial = makeMaterial(0x263238);
+const legMaterial = makeMaterial(0x263238);
 
-    const leftLeg = new THREE.Mesh(
-        legGeometry,
-        legMaterial
-    );
+const leftLeg = new THREE.Mesh(
+legGeometry,
+legMaterial
+);
 
-    leftLeg.position.set(-0.25, 0.75, 0);
-    person.add(leftLeg);
+leftLeg.position.set(-0.25, 0.75, 0);
+person.add(leftLeg);
 
-    const rightLeg = new THREE.Mesh(
-        legGeometry,
-        legMaterial
-    );
+const rightLeg = new THREE.Mesh(
+legGeometry,
+legMaterial
+);
 
-    rightLeg.position.set(0.25, 0.75, 0);
-    person.add(rightLeg);
+rightLeg.position.set(0.25, 0.75, 0);
+person.add(rightLeg);
 
-    person.position.set(x, 0, z);
+person.position.set(x, 0, z);
 
-    scene.add(person);
+scene.add(person);
 
-    pedestrians.push({
-        person,
-        leftLeg,
-        rightLeg,
-        startZ: z,
-        roadX: Math.round(x / 300) * 300,
-        direction: Math.random() < 0.5 ? 1 : -1,
-        speed: random(0.025, 0.05),
-        crossing: false,
-        targetX: x,
-        avoiding: false
-    });
+pedestrians.push({
+person,
+leftLeg,
+rightLeg,
+startZ: z,
+roadX: Math.round(x / 300) * 300,
+direction: Math.random() < 0.5 ? 1 : -1,
+speed: random(0.025, 0.05),
+crossing: false,
+targetX: x,
+avoiding: false
+});
 }
 
 // CREATE 30 PEDESTRIANS
 for (let i = 0; i < 30; i++) {
 
-    const road = roadPositions[
-        Math.floor(Math.random() * roadPositions.length)
-    ];
+const road = roadPositions[
+Math.floor(Math.random() * roadPositions.length)
+];
 
-    const z = random(-650, 650);
+const z = random(-650, 650);
 
-    const side = Math.random() < 0.5 ? -1 : 1;
+const side = Math.random() < 0.5 ? -1 : 1;
 
-    createPedestrian(
-        road + side * 19,
-        z
-    );
+createPedestrian(
+road + side * 19,
+z
+);
 }
 
 // UPDATE PEDESTRIANS
 function updatePedestrians() {
 
-    for (const p of pedestrians) {
+for (const p of pedestrians) {
 
-        const person = p.person;
+const person = p.person;
 
-        const dx = person.position.x - car.position.x;
-        const dz = person.position.z - car.position.z;
+const dx = person.position.x - car.position.x;
+const dz = person.position.z - car.position.z;
 
-        const distance = Math.hypot(dx, dz);
+const distance = Math.hypot(dx, dz);
 
-        // AVOID PLAYER CAR
-        if (distance < 12) {
+// AVOID PLAYER CAR
+if (distance < 12) {
 
-            p.avoiding = true;
+p.avoiding = true;
 
-            const side = dx >= 0 ? 1 : -1;
+const side = dx >= 0 ? 1 : -1;
 
-            person.position.x += side * 0.12;
+person.position.x += side * 0.12;
 
-        } else {
+} else {
 
-            p.avoiding = false;
-        }
+p.avoiding = false;
+}
 
-        // CROSS ROAD
-        if (!p.crossing && !p.avoiding) {
+// CROSS ROAD
+if (!p.crossing && !p.avoiding) {
 
-            for (const roadZ of roadPositions) {
+for (const roadZ of roadPositions) {
 
-                if (
-                    Math.abs(person.position.z - roadZ) < 1.5 &&
-                    Math.abs(person.position.x - p.roadX) < 25
-                ) {
+if (
+Math.abs(person.position.z - roadZ) < 1.5 &&
+Math.abs(person.position.x - p.roadX) < 25
+) {
 
-                    p.crossing = true;
+p.crossing = true;
 
-                    p.targetX =
-                        p.roadX +
-                        (person.position.x < p.roadX ? 19 : -19);
+p.targetX =
+p.roadX +
+(person.position.x < p.roadX ? 19 : -19);
 
-                    break;
-                }
-            }
-        }
+break;
+}
+}
+}
 
-        if (p.crossing && !p.avoiding) {
+if (p.crossing && !p.avoiding) {
 
-            const diff =
-                p.targetX - person.position.x;
+const diff =
+p.targetX - person.position.x;
 
-            if (Math.abs(diff) < 0.35) {
+if (Math.abs(diff) < 0.35) {
 
-                person.position.x = p.targetX;
-                p.crossing = false;
+person.position.x = p.targetX;
+p.crossing = false;
 
-            } else {
+} else {
 
-                person.position.x +=
-                    Math.sign(diff) * p.speed;
-            }
+person.position.x +=
+Math.sign(diff) * p.speed;
+}
 
-        } else if (!p.avoiding) {
+} else if (!p.avoiding) {
 
-            person.position.z +=
-                p.speed * p.direction;
+person.position.z +=
+p.speed * p.direction;
 
-            if (
-                Math.abs(person.position.z - p.startZ) > 35
-            ) {
-                p.direction *= -1;
-            }
-        }
+if (
+Math.abs(person.position.z - p.startZ) > 35
+) {
+p.direction *= -1;
+}
+}
 
-        // WALK ANIMATION
-        const step = Math.sin(
-            performance.now() * 0.008 + p.startZ
-        ) * 0.35;
+// WALK ANIMATION
+const step = Math.sin(
+performance.now() * 0.008 + p.startZ
+) * 0.35;
 
-        p.leftLeg.rotation.x = step;
-        p.rightLeg.rotation.x = -step;
+p.leftLeg.rotation.x = step;
+p.rightLeg.rotation.x = -step;
 
-        person.rotation.y = p.crossing
-            ? (
-                p.targetX > person.position.x
-                    ? -Math.PI / 2
-                    : Math.PI / 2
-            )
-            : (
-                p.direction > 0 ? 0 : Math.PI
-            );
-    }
+person.rotation.y = p.crossing
+? (
+p.targetX > person.position.x
+? -Math.PI / 2
+: Math.PI / 2
+)
+: (
+p.direction > 0 ? 0 : Math.PI
+);
+}
 }
 
 // =====================================================
@@ -782,118 +783,118 @@ const trafficSignals = [];
 
 function createTrafficLight(x, z) {
 
-    const group = new THREE.Group();
+const group = new THREE.Group();
 
-    // POLE
-    const pole = new THREE.Mesh(
-        new THREE.BoxGeometry(0.3, 6, 0.3),
-        makeMaterial(0x333333)
-    );
+// POLE
+const pole = new THREE.Mesh(
+new THREE.BoxGeometry(0.3, 6, 0.3),
+makeMaterial(0x333333)
+);
 
-    pole.position.y = 3;
-    group.add(pole);
+pole.position.y = 3;
+group.add(pole);
 
-    // LIGHT BOX
-    const box = new THREE.Mesh(
-        new THREE.BoxGeometry(1.1, 2.8, 0.7),
-        makeMaterial(0x111111)
-    );
+// LIGHT BOX
+const box = new THREE.Mesh(
+new THREE.BoxGeometry(1.1, 2.8, 0.7),
+makeMaterial(0x111111)
+);
 
-    box.position.y = 6.8;
-    group.add(box);
+box.position.y = 6.8;
+group.add(box);
 
-    // RED
-    const red = new THREE.Mesh(
-        new THREE.SphereGeometry(0.3, 8, 6),
-        new THREE.MeshBasicMaterial({
-            color: 0x330000
-        })
-    );
+// RED
+const red = new THREE.Mesh(
+new THREE.SphereGeometry(0.3, 8, 6),
+new THREE.MeshBasicMaterial({
+color: 0x330000
+})
+);
 
-    red.position.set(0, 7.6, 0.38);
-    group.add(red);
+red.position.set(0, 7.6, 0.38);
+group.add(red);
 
-    // YELLOW
-    const yellow = new THREE.Mesh(
-        new THREE.SphereGeometry(0.3, 8, 6),
-        new THREE.MeshBasicMaterial({
-            color: 0x333300
-        })
-    );
+// YELLOW
+const yellow = new THREE.Mesh(
+new THREE.SphereGeometry(0.3, 8, 6),
+new THREE.MeshBasicMaterial({
+color: 0x333300
+})
+);
 
-    yellow.position.set(0, 6.8, 0.38);
-    group.add(yellow);
+yellow.position.set(0, 6.8, 0.38);
+group.add(yellow);
 
-    // GREEN
-    const green = new THREE.Mesh(
-        new THREE.SphereGeometry(0.3, 8, 6),
-        new THREE.MeshBasicMaterial({
-            color: 0x003300
-        })
-    );
+// GREEN
+const green = new THREE.Mesh(
+new THREE.SphereGeometry(0.3, 8, 6),
+new THREE.MeshBasicMaterial({
+color: 0x003300
+})
+);
 
-    green.position.set(0, 6, 0.38);
-    group.add(green);
+green.position.set(0, 6, 0.38);
+group.add(green);
 
-    group.position.set(x, 0, z);
+group.position.set(x, 0, z);
 
-    scene.add(group);
+scene.add(group);
 
-    trafficSignals.push({
-        red,
-        yellow,
-        green
-    });
+trafficSignals.push({
+red,
+yellow,
+green
+});
 }
 
 // CREATE TRAFFIC LIGHTS
 for (const x of roadPositions) {
 
-    for (const z of roadPositions) {
+for (const z of roadPositions) {
 
-        createTrafficLight(x + 19, z + 19);
-        createTrafficLight(x - 19, z - 19);
-    }
+createTrafficLight(x + 19, z + 19);
+createTrafficLight(x - 19, z - 19);
+}
 }
 
 // TRAFFIC SIGNAL STATE
 function getSignalState() {
 
-    const phase =
-        (performance.now() / 1000) % 12;
+const phase =
+(performance.now() / 1000) % 12;
 
-    if (phase < 5) return "green";
+if (phase < 5) return "green";
 
-    if (phase < 7) return "yellow";
+if (phase < 7) return "yellow";
 
-    return "red";
+return "red";
 }
 
 // UPDATE LIGHT COLORS
 function updateTrafficLights() {
 
-    const state = getSignalState();
+const state = getSignalState();
 
-    for (const s of trafficSignals) {
+for (const s of trafficSignals) {
 
-        s.red.material.color.set(
-            state === "red"
-                ? 0xff0000
-                : 0x330000
-        );
+s.red.material.color.set(
+state === "red"
+? 0xff0000
+: 0x330000
+);
 
-        s.yellow.material.color.set(
-            state === "yellow"
-                ? 0xffff00
-                : 0x333300
-        );
+s.yellow.material.color.set(
+state === "yellow"
+? 0xffff00
+: 0x333300
+);
 
-        s.green.material.color.set(
-            state === "green"
-                ? 0x00ff00
-                : 0x003300
-        );
-    }
+s.green.material.color.set(
+state === "green"
+? 0x00ff00
+: 0x003300
+);
+}
 }
 // =====================================================
 // TRAFFIC CARS
@@ -902,183 +903,183 @@ function updateTrafficLights() {
 const trafficCars = [];
 
 const trafficColors = [
-    0xe53935,
-    0xffffff,
-    0xffc107,
-    0x212121,
-    0x43a047,
-    0x8e44ad
+0xe53935,
+0xffffff,
+0xffc107,
+0x212121,
+0x43a047,
+0x8e44ad
 ];
 
 function createTrafficCar(
-    x,
-    z,
-    color,
-    axis,
-    direction
+x,
+z,
+color,
+axis,
+direction
 ) {
 
-    const vehicle = new THREE.Group();
+const vehicle = new THREE.Group();
 
-    // BODY
-    const body = new THREE.Mesh(
-        new THREE.BoxGeometry(4, 1.5, 7),
-        makeMaterial(color)
-    );
+// BODY
+const body = new THREE.Mesh(
+new THREE.BoxGeometry(4, 1.5, 7),
+makeMaterial(color)
+);
 
-    body.position.y = 1.3;
-    vehicle.add(body);
+body.position.y = 1.3;
+vehicle.add(body);
 
-    // WINDOWS
-    const windows = new THREE.Mesh(
-        new THREE.BoxGeometry(3, 1.1, 3),
-        makeMaterial(0x263746)
-    );
+// WINDOWS
+const windows = new THREE.Mesh(
+new THREE.BoxGeometry(3, 1.1, 3),
+makeMaterial(0x263746)
+);
 
-    windows.position.set(0, 2.45, -0.3);
-    vehicle.add(windows);
+windows.position.set(0, 2.45, -0.3);
+vehicle.add(windows);
 
-    // WHEELS
-    for (const wx of [-2, 2]) {
+// WHEELS
+for (const wx of [-2, 2]) {
 
-        for (const wz of [-2.2, 2.2]) {
+for (const wz of [-2.2, 2.2]) {
 
-            const wheel = new THREE.Mesh(
-                new THREE.CylinderGeometry(
-                    0.65,
-                    0.65,
-                    0.45,
-                    8
-                ),
-                blackMat
-            );
+const wheel = new THREE.Mesh(
+new THREE.CylinderGeometry(
+0.65,
+0.65,
+0.45,
+8
+),
+blackMat
+);
 
-            wheel.rotation.z = Math.PI / 2;
+wheel.rotation.z = Math.PI / 2;
 
-            wheel.position.set(
-                wx,
-                0.7,
-                wz
-            );
+wheel.position.set(
+wx,
+0.7,
+wz
+);
 
-            vehicle.add(wheel);
-        }
-    }
+vehicle.add(wheel);
+}
+}
 
-    vehicle.position.set(x, 0, z);
+vehicle.position.set(x, 0, z);
 
-    vehicle.rotation.y = axis === "x"
-        ? (
-            direction > 0
-                ? -Math.PI / 2
-                : Math.PI / 2
-        )
-        : (
-            direction > 0 ? Math.PI : 0
-        );
+vehicle.rotation.y = axis === "x"
+? (
+direction > 0
+? -Math.PI / 2
+: Math.PI / 2
+)
+: (
+direction > 0 ? Math.PI : 0
+);
 
-    scene.add(vehicle);
+scene.add(vehicle);
 
-    trafficCars.push({
-        mesh: vehicle,
-        speed: random(0.15, 0.35),
-        direction,
-        axis
-    });
+trafficCars.push({
+mesh: vehicle,
+speed: random(0.15, 0.35),
+direction,
+axis
+});
 }
 
 // CREATE 30 TRAFFIC CARS
 for (let i = 0; i < 30; i++) {
 
-    const road = roadPositions[
-        Math.floor(Math.random() * roadPositions.length)
-    ];
+const road = roadPositions[
+Math.floor(Math.random() * roadPositions.length)
+];
 
-    const axis = Math.random() < 0.5
-        ? "x"
-        : "z";
+const axis = Math.random() < 0.5
+? "x"
+: "z";
 
-    const direction = Math.random() < 0.5
-        ? 1
-        : -1;
+const direction = Math.random() < 0.5
+? 1
+: -1;
 
-    const lane = Math.random() < 0.5
-        ? -7
-        : 7;
+const lane = Math.random() < 0.5
+? -7
+: 7;
 
-    const color = trafficColors[
-        Math.floor(Math.random() * trafficColors.length)
-    ];
+const color = trafficColors[
+Math.floor(Math.random() * trafficColors.length)
+];
 
-    if (axis === "z") {
+if (axis === "z") {
 
-        createTrafficCar(
-            road + lane,
-            random(-650, 650),
-            color,
-            axis,
-            direction
-        );
+createTrafficCar(
+road + lane,
+random(-650, 650),
+color,
+axis,
+direction
+);
 
-    } else {
+} else {
 
-        createTrafficCar(
-            random(-650, 650),
-            road + lane,
-            color,
-            axis,
-            direction
-        );
-    }
+createTrafficCar(
+random(-650, 650),
+road + lane,
+color,
+axis,
+direction
+);
+}
 }
 
 // UPDATE TRAFFIC
 function updateTraffic() {
 
-    const signalRed =
-        getSignalState() === "red";
+const signalRed =
+getSignalState() === "red";
 
-    for (const t of trafficCars) {
+for (const t of trafficCars) {
 
-        const pos = t.mesh.position;
+const pos = t.mesh.position;
 
-        let shouldStop = false;
+let shouldStop = false;
 
-        if (signalRed) {
+if (signalRed) {
 
-            for (const road of roadPositions) {
+for (const road of roadPositions) {
 
-                const distance = t.axis === "z"
-                    ? (road - pos.z) * t.direction
-                    : (road - pos.x) * t.direction;
+const distance = t.axis === "z"
+? (road - pos.z) * t.direction
+: (road - pos.x) * t.direction;
 
-                if (
-                    distance > 0 &&
-                    distance < 18
-                ) {
-                    shouldStop = true;
-                    break;
-                }
-            }
-        }
+if (
+distance > 0 &&
+distance < 18
+) {
+shouldStop = true;
+break;
+}
+}
+}
 
-        if (shouldStop) continue;
+if (shouldStop) continue;
 
-        if (t.axis === "z") {
+if (t.axis === "z") {
 
-            pos.z += t.speed * t.direction;
+pos.z += t.speed * t.direction;
 
-            if (pos.z > 750) pos.z = -750;
-            if (pos.z < -750) pos.z = 750;
+if (pos.z > 750) pos.z = -750;
+if (pos.z < -750) pos.z = 750;
 
-        } else {
+} else {
 
-            pos.x += t.speed * t.direction;
+pos.x += t.speed * t.direction;
 
-            if (pos.x > 750) pos.x = -750;
-            if (pos.x < -750) pos.x = 750;
-        }
-    }
+if (pos.x > 750) pos.x = -750;
+if (pos.x < -750) pos.x = 750;
+}
+}
 }
 
 // =====================================================
@@ -1087,62 +1088,62 @@ function updateTraffic() {
 
 function checkCollision(x, z) {
 
-    // CITY BOUNDARY
+// CITY BOUNDARY
 if (
-    x < -1450 ||
-    x > 1450 ||
-    z < -1450 ||
-    z > 1450
+x < -1450 ||
+x > 1450 ||
+z < -1450 ||
+z > 1450
 ) {
-        return true;
-    }
+return true;
+}
 
-    // BUILDINGS AND TREES
-    for (const object of solidObjects) {
+// BUILDINGS AND TREES
+for (const object of solidObjects) {
 
-        if (
-            Math.abs(x - object.x) <
-                object.width / 2 + 3 &&
+if (
+Math.abs(x - object.x) <
+object.width / 2 + 3 &&
 
-            Math.abs(z - object.z) <
-                object.depth / 2 + 4
-        ) {
-            return true;
-        }
-    }
+Math.abs(z - object.z) <
+object.depth / 2 + 4
+) {
+return true;
+}
+}
 
-    // TRAFFIC CARS
-    for (const t of trafficCars) {
+// TRAFFIC CARS
+for (const t of trafficCars) {
 
-        const dx =
-            x - t.mesh.position.x;
+const dx =
+x - t.mesh.position.x;
 
-        const dz =
-            z - t.mesh.position.z;
+const dz =
+z - t.mesh.position.z;
 
-        if (
-            Math.abs(dx) < 4.5 &&
-            Math.abs(dz) < 6
-        ) {
-            return true;
-        }
-    }
+if (
+Math.abs(dx) < 4.5 &&
+Math.abs(dz) < 6
+) {
+return true;
+}
+}
 
-    // PEDESTRIANS
-    for (const p of pedestrians) {
+// PEDESTRIANS
+for (const p of pedestrians) {
 
-        const dx =
-            x - p.person.position.x;
+const dx =
+x - p.person.position.x;
 
-        const dz =
-            z - p.person.position.z;
+const dz =
+z - p.person.position.z;
 
-        if (Math.hypot(dx, dz) < 2.5) {
-            return true;
-        }
-    }
+if (Math.hypot(dx, dz) < 2.5) {
+return true;
+}
+}
 
-    return false;
+return false;
 }
 
 // =====================================================
@@ -1151,91 +1152,91 @@ if (
 
 function updateCar() {
 
-    const forward =
-        keys["w"] || keys["arrowup"];
+const forward =
+keys["w"] || keys["arrowup"];
 
-    const backward =
-        keys["s"] || keys["arrowdown"];
+const backward =
+keys["s"] || keys["arrowdown"];
 
-    const left =
-        keys["a"] || keys["arrowleft"];
+const left =
+keys["a"] || keys["arrowleft"];
 
-    const right =
-        keys["d"] || keys["arrowright"];
+const right =
+keys["d"] || keys["arrowright"];
 
-    const nitro = keys["shift"];
+const nitro = keys["shift"];
 
-    // ACCELERATION
-    if (forward) {
-        speed += nitro ? 0.045 : 0.018;
-    }
+// ACCELERATION
+if (forward) {
+speed += nitro ? 0.045 : 0.018;
+}
 
-    if (backward) {
-        speed -= 0.018;
-    }
+if (backward) {
+speed -= 0.018;
+}
 
-    // SPEED LIMIT
-    speed = THREE.MathUtils.clamp(
-        speed,
-        -0.45,
-        nitro ? NITRO_SPEED : MAX_SPEED
-    );
+// SPEED LIMIT
+speed = THREE.MathUtils.clamp(
+speed,
+-0.45,
+nitro ? NITRO_SPEED : MAX_SPEED
+);
 
-    // FRICTION
-    if (!forward && !backward) {
-        speed *= 0.975;
-    }
+// FRICTION
+if (!forward && !backward) {
+speed *= 0.975;
+}
 
-    if (Math.abs(speed) < 0.002) {
-        speed = 0;
-    }
+if (Math.abs(speed) < 0.002) {
+speed = 0;
+}
 
-    // STEERING
-    let steerTarget = 0;
+// STEERING
+let steerTarget = 0;
 
-    if (left) steerTarget = steeringSensitivity;
-    if (right) steerTarget = -steeringSensitivity;
+if (left) steerTarget = steeringSensitivity;
+if (right) steerTarget = -steeringSensitivity;
 
-    steering += (steerTarget - steering) * 0.15;
+steering += (steerTarget - steering) * 0.15;
 
-    // TURNING
-    if (Math.abs(speed) > 0.01) {
-        heading += steering * speed * 0.055;
-    }
+// TURNING
+if (Math.abs(speed) > 0.01) {
+heading += steering * speed * 0.055;
+}
 
-    car.rotation.y = heading + Math.PI;
+car.rotation.y = heading + Math.PI;
 
-    // NEXT POSITION
-    const nextX =
-        car.position.x + Math.sin(heading) * speed;
+// NEXT POSITION
+const nextX =
+car.position.x + Math.sin(heading) * speed;
 
-    const nextZ =
-        car.position.z + Math.cos(heading) * speed;
+const nextZ =
+car.position.z + Math.cos(heading) * speed;
 
-    if (!checkCollision(nextX, nextZ)) {
+if (!checkCollision(nextX, nextZ)) {
 
-        car.position.x = nextX;
-        car.position.z = nextZ;
+car.position.x = nextX;
+car.position.z = nextZ;
 
-    } else {
+} else {
 
-        speed = 0;
-    }
+speed = 0;
+}
 
-    // WHEEL ROTATION
-    for (const wheel of wheels) {
-        wheel.rotation.x += speed * 0.15;
-    }
+// WHEEL ROTATION
+for (const wheel of wheels) {
+wheel.rotation.x += speed * 0.15;
+}
 
-    // BRAKE LIGHTS
-    const braking = backward || speed < 0;
+// BRAKE LIGHTS
+const braking = backward || speed < 0;
 
-    for (const light of brakeLightMeshes) {
+for (const light of brakeLightMeshes) {
 
-        light.material.color.set(
-            braking ? 0xff7777 : 0xff1111
-        );
-    }
+light.material.color.set(
+braking ? 0xff7777 : 0xff1111
+);
+}
 }
 
 // =====================================================
@@ -1246,29 +1247,29 @@ let cameraMode = 0;
 
 function updateCamera() {
 
-    const distance = cameraMode === 0 ? 13 : 7;
-    const height = cameraMode === 0 ? 6 : 3;
+const distance = cameraMode === 0 ? 13 : 7;
+const height = cameraMode === 0 ? 6 : 3;
 
-    const targetX =
-        car.position.x - Math.sin(heading) * distance;
+const targetX =
+car.position.x - Math.sin(heading) * distance;
 
-    const targetZ =
-        car.position.z - Math.cos(heading) * distance;
+const targetZ =
+car.position.z - Math.cos(heading) * distance;
 
-    camera.position.lerp(
-        new THREE.Vector3(
-            targetX,
-            car.position.y + height,
-            targetZ
-        ),
-        0.08
-    );
+camera.position.lerp(
+new THREE.Vector3(
+targetX,
+car.position.y + height,
+targetZ
+),
+0.08
+);
 
-    camera.lookAt(
-        car.position.x,
-        car.position.y + 1.5,
-        car.position.z
-    );
+camera.lookAt(
+car.position.x,
+car.position.y + 1.5,
+car.position.z
+);
 }
 
 // =====================================================
@@ -1279,34 +1280,34 @@ let isNight = false;
 
 function toggleNightMode() {
 
-    isNight = !isNight;
+isNight = !isNight;
 
-    if (isNight) {
+if (isNight) {
 
-        scene.background = new THREE.Color(0x050816);
+scene.background = new THREE.Color(0x050816);
 
-        scene.fog = new THREE.Fog(
-            0x050816,
-            180,
-            900
-        );
+scene.fog = new THREE.Fog(
+0x050816,
+180,
+900
+);
 
-        hemiLight.intensity = 0.25;
-        sun.intensity = 0.15;
+hemiLight.intensity = 0.25;
+sun.intensity = 0.15;
 
-    } else {
+} else {
 
-        scene.background = new THREE.Color(0x82b7e8);
+scene.background = new THREE.Color(0x82b7e8);
 
-        scene.fog = new THREE.Fog(
-            0x82b7e8,
-            180,
-            1100
-        );
+scene.fog = new THREE.Fog(
+0x82b7e8,
+180,
+1100
+);
 
-        hemiLight.intensity = 1.5;
-        sun.intensity = 1.4;
-    }
+hemiLight.intensity = 1.5;
+sun.intensity = 1.4;
+}
 }
 
 // =====================================================
@@ -1330,187 +1331,187 @@ let steeringSensitivity = 0.55;
 
 function createGameSettings() {
 
-    const settingsPanel =
-        document.querySelector("#settingsPanel .panelContent");
+const settingsPanel =
+document.querySelector("#settingsPanel .panelContent");
 
-    if (!settingsPanel) {
-        console.warn("Settings panel not found!");
-        return;
-    }
+if (!settingsPanel) {
+console.warn("Settings panel not found!");
+return;
+}
 
-    // PREVENT DUPLICATE SETTINGS
-    if (document.getElementById("advancedGameSettings")) {
-        return;
-    }
+// PREVENT DUPLICATE SETTINGS
+if (document.getElementById("advancedGameSettings")) {
+return;
+}
 
-    const settingsBox = document.createElement("div");
+const settingsBox = document.createElement("div");
 
-    settingsBox.id = "advancedGameSettings";
+settingsBox.id = "advancedGameSettings";
 
-    settingsBox.innerHTML = `
+settingsBox.innerHTML = `
 
-        <style>
-            #advancedGameSettings {
-                width: 100%;
-                color: white;
-                font-family: Arial, sans-serif;
-            }
+<style>
+#advancedGameSettings {
+width: 100%;
+color: white;
+font-family: Arial, sans-serif;
+}
 
-            #advancedGameSettings .settingItem {
-                margin: 12px 0;
-                padding: 10px;
-                background: rgba(255,255,255,0.08);
-                border-radius: 8px;
-            }
+#advancedGameSettings .settingItem {
+margin: 12px 0;
+padding: 10px;
+background: rgba(255,255,255,0.08);
+border-radius: 8px;
+}
 
-            #advancedGameSettings label {
-                display: block;
-                margin-bottom: 7px;
-                font-size: 14px;
-            }
+#advancedGameSettings label {
+display: block;
+margin-bottom: 7px;
+font-size: 14px;
+}
 
-            #advancedGameSettings select,
-            #advancedGameSettings input {
-                width: 100%;
-                cursor: pointer;
-            }
+#advancedGameSettings select,
+#advancedGameSettings input {
+width: 100%;
+cursor: pointer;
+}
 
-            #advancedGameSettings select {
-                padding: 9px;
-                border: none;
-                border-radius: 6px;
-                background: #202b3d;
-                color: white;
-            }
+#advancedGameSettings select {
+padding: 9px;
+border: none;
+border-radius: 6px;
+background: #202b3d;
+color: white;
+}
 
-            #advancedGameSettings input[type="range"] {
-                accent-color: #0875e8;
-            }
+#advancedGameSettings input[type="range"] {
+accent-color: #0875e8;
+}
 
-            #advancedGameSettings input[type="checkbox"] {
-                width: 20px;
-                height: 20px;
-                accent-color: #0875e8;
-            }
+#advancedGameSettings input[type="checkbox"] {
+width: 20px;
+height: 20px;
+accent-color: #0875e8;
+}
 
-            #advancedGameSettings h3 {
-                margin: 15px 0;
-                color: #38aaff;
-            }
-        </style>
+#advancedGameSettings h3 {
+margin: 15px 0;
+color: #38aaff;
+}
+</style>
 
-        <h3>GAME SETTINGS</h3>
+<h3>GAME SETTINGS</h3>
 
-        <div class="settingItem">
-            <label>Graphics Quality</label>
+<div class="settingItem">
+<label>Graphics Quality</label>
 
-            <select id="graphicsSelect">
-                <option value="low">Low</option>
-                <option value="medium">Medium</option>
-                <option value="high">High</option>
-            </select>
-        </div>
+<select id="graphicsSelect">
+<option value="low">Low</option>
+<option value="medium">Medium</option>
+<option value="high">High</option>
+</select>
+</div>
 
-        <div class="settingItem">
-            <label>FPS Limit</label>
+<div class="settingItem">
+<label>FPS Limit</label>
 
-            <select id="fpsSelect">
-                <option value="30">30 FPS</option>
-                <option value="60">60 FPS</option>
-            </select>
-        </div>
+<select id="fpsSelect">
+<option value="30">30 FPS</option>
+<option value="60">60 FPS</option>
+</select>
+</div>
 
-        <div class="settingItem">
-            <label>
-                Sound Volume:
-                <span id="volumeValue">50%</span>
-            </label>
+<div class="settingItem">
+<label>
+Sound Volume:
+<span id="volumeValue">50%</span>
+</label>
 
-            <input
-                type="range"
-                id="volumeSlider"
-                min="0"
-                max="100"
-                value="50"
-            >
-        </div>
+<input
+type="range"
+id="volumeSlider"
+min="0"
+max="100"
+value="50"
+>
+</div>
 
-        <div class="settingItem">
-            <label>
-                Engine Sound
-                <input
-                    type="checkbox"
-                    id="engineSoundToggle"
-                    checked
-                >
-            </label>
-        </div>
+<div class="settingItem">
+<label>
+Engine Sound
+<input
+type="checkbox"
+id="engineSoundToggle"
+checked
+>
+</label>
+</div>
 
-        <div class="settingItem">
-            <label>Camera Mode</label>
+<div class="settingItem">
+<label>Camera Mode</label>
 
-            <select id="cameraSelect">
-                <option value="0">Follow Camera</option>
-                <option value="1">Close Camera</option>
-            </select>
-        </div>
+<select id="cameraSelect">
+<option value="0">Follow Camera</option>
+<option value="1">Close Camera</option>
+</select>
+</div>
 
-        <div class="settingItem">
-            <label>
-                Steering Sensitivity:
-                <span id="steeringValue">5</span>
-            </label>
+<div class="settingItem">
+<label>
+Steering Sensitivity:
+<span id="steeringValue">5</span>
+</label>
 
-            <input
-                type="range"
-                id="steeringSlider"
-                min="1"
-                max="10"
-                value="5"
-            >
-        </div>
+<input
+type="range"
+id="steeringSlider"
+min="1"
+max="10"
+value="5"
+>
+</div>
 
-        <div class="settingItem">
-            <label>Mobile Button Size</label>
+<div class="settingItem">
+<label>Mobile Button Size</label>
 
-            <select id="buttonSizeSelect">
-                <option value="65px">Small</option>
-                <option value="80px" selected>Medium</option>
-                <option value="100px">Large</option>
-            </select>
-        </div>
+<select id="buttonSizeSelect">
+<option value="65px">Small</option>
+<option value="80px" selected>Medium</option>
+<option value="100px">Large</option>
+</select>
+</div>
 
-        <div class="settingItem">
-            <label>
-                Fullscreen
-                <input
-                    type="checkbox"
-                    id="fullscreenToggle"
-                >
-            </label>
-        </div>
+<div class="settingItem">
+<label>
+Fullscreen
+<input
+type="checkbox"
+id="fullscreenToggle"
+>
+</label>
+</div>
 
-        <div class="settingItem">
-            <button
-                id="settingsHeadlightButton"
-                style="
-                    width:100%;
-                    padding:12px;
-                    border:0;
-                    border-radius:6px;
-                    background:#0875e8;
-                    color:white;
-                    cursor:pointer;
-                "
-            >
-                Toggle Headlights
-            </button>
-        </div>
-    `;
+<div class="settingItem">
+<button
+id="settingsHeadlightButton"
+style="
+width:100%;
+padding:12px;
+border:0;
+border-radius:6px;
+background:#0875e8;
+color:white;
+cursor:pointer;
+"
+>
+Toggle Headlights
+</button>
+</div>
+`;
 
-    settingsPanel.prepend(settingsBox);
+settingsPanel.prepend(settingsBox);
 
-    // =====================================================
+// =====================================================
 // SETTINGS BACK BUTTON
 // =====================================================
 
@@ -1520,195 +1521,195 @@ backButton.id = "settingsBackButton";
 backButton.textContent = "← BACK";
 
 backButton.style.cssText = `
-    display: block;
-    width: 100%;
-    padding: 14px;
-    margin-bottom: 15px;
-    background: #0875e8;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 17px;
-    font-weight: bold;
-    cursor: pointer;
+display: block;
+width: 100%;
+padding: 14px;
+margin-bottom: 15px;
+background: #0875e8;
+color: white;
+border: none;
+border-radius: 8px;
+font-size: 17px;
+font-weight: bold;
+cursor: pointer;
 `;
 
 settingsPanel.prepend(backButton);
 
 backButton.addEventListener("click", function() {
 
-    document.getElementById("settingsPanel").style.display = "none";
+document.getElementById("settingsPanel").style.display = "none";
 
-    const pausePanel = document.getElementById("pausePanel");
+const pausePanel = document.getElementById("pausePanel");
 
-    if (pausePanel) {
-        pausePanel.style.display = "block";
-    }
+if (pausePanel) {
+pausePanel.style.display = "block";
+}
 });
 
-    // GRAPHICS QUALITY
-    const graphicsSelect =
-        document.getElementById("graphicsSelect");
+// GRAPHICS QUALITY
+const graphicsSelect =
+document.getElementById("graphicsSelect");
 
-    graphicsSelect.addEventListener("change", function() {
+graphicsSelect.addEventListener("change", function() {
 
-        graphicsQuality = this.value;
+graphicsQuality = this.value;
 
-        let pixelRatio = 1;
+let pixelRatio = 1;
 
-        if (graphicsQuality === "medium") {
-            pixelRatio = 1.25;
-        }
+if (graphicsQuality === "medium") {
+pixelRatio = 1.25;
+}
 
-        if (graphicsQuality === "high") {
-            pixelRatio = 1.5;
-        }
+if (graphicsQuality === "high") {
+pixelRatio = 1.5;
+}
 
-        renderer.setPixelRatio(
-            Math.min(window.devicePixelRatio, pixelRatio)
-        );
+renderer.setPixelRatio(
+Math.min(window.devicePixelRatio, pixelRatio)
+);
 
-        renderer.setSize(
-            window.innerWidth,
-            window.innerHeight
-        );
-    });
+renderer.setSize(
+window.innerWidth,
+window.innerHeight
+);
+});
 
-    // FPS LIMIT
-    const fpsSelect =
-        document.getElementById("fpsSelect");
+// FPS LIMIT
+const fpsSelect =
+document.getElementById("fpsSelect");
 
-    fpsSelect.addEventListener("change", function() {
+fpsSelect.addEventListener("change", function() {
 
-        targetFPS = Number(this.value);
+targetFPS = Number(this.value);
 
-        lastFrameTime = 0;
-    });
+lastFrameTime = 0;
+});
 
-    // SOUND VOLUME
-    const volumeSlider =
-        document.getElementById("volumeSlider");
+// SOUND VOLUME
+const volumeSlider =
+document.getElementById("volumeSlider");
 
-    const volumeValue =
-        document.getElementById("volumeValue");
+const volumeValue =
+document.getElementById("volumeValue");
 
-    volumeSlider.addEventListener("input", function() {
+volumeSlider.addEventListener("input", function() {
 
-        soundVolume = Number(this.value) / 100;
+soundVolume = Number(this.value) / 100;
 
-        volumeValue.textContent = this.value + "%";
+volumeValue.textContent = this.value + "%";
 
-        if (engineGain) {
-            engineGain.gain.value =
-                engineSoundEnabled
-                    ? 0.018 * soundVolume
-                    : 0;
-        }
+if (engineGain) {
+engineGain.gain.value =
+engineSoundEnabled
+? 0.018 * soundVolume
+: 0;
+}
 
-        if (hornGain) {
-            hornGain.gain.value =
-                engineSoundEnabled
-                    ? 0.06 * soundVolume
-                    : 0;
-        }
-    });
+if (hornGain) {
+hornGain.gain.value =
+engineSoundEnabled
+? 0.06 * soundVolume
+: 0;
+}
+});
 
-    // ENGINE SOUND ON / OFF
-    const engineToggle =
-        document.getElementById("engineSoundToggle");
+// ENGINE SOUND ON / OFF
+const engineToggle =
+document.getElementById("engineSoundToggle");
 
-    engineToggle.addEventListener("change", function() {
+engineToggle.addEventListener("change", function() {
 
-        engineSoundEnabled = this.checked;
+engineSoundEnabled = this.checked;
 
-        if (engineGain) {
-            engineGain.gain.value =
-                engineSoundEnabled
-                    ? 0.018 * soundVolume
-                    : 0;
-        }
+if (engineGain) {
+engineGain.gain.value =
+engineSoundEnabled
+? 0.018 * soundVolume
+: 0;
+}
 
-        if (hornGain) {
-            hornGain.gain.value =
-                engineSoundEnabled
-                    ? 0.06 * soundVolume
-                    : 0;
-        }
-    });
+if (hornGain) {
+hornGain.gain.value =
+engineSoundEnabled
+? 0.06 * soundVolume
+: 0;
+}
+});
 
-    // CAMERA MODE
-    const cameraSelect =
-        document.getElementById("cameraSelect");
+// CAMERA MODE
+const cameraSelect =
+document.getElementById("cameraSelect");
 
-    cameraSelect.addEventListener("change", function() {
+cameraSelect.addEventListener("change", function() {
 
-        cameraMode = Number(this.value);
-    });
+cameraMode = Number(this.value);
+});
 
-    // STEERING SENSITIVITY
-    const steeringSlider =
-        document.getElementById("steeringSlider");
+// STEERING SENSITIVITY
+const steeringSlider =
+document.getElementById("steeringSlider");
 
-    const steeringValue =
-        document.getElementById("steeringValue");
+const steeringValue =
+document.getElementById("steeringValue");
 
-    steeringSlider.addEventListener("input", function() {
+steeringSlider.addEventListener("input", function() {
 
-        steeringSensitivity =
-            Number(this.value) / 10;
+steeringSensitivity =
+Number(this.value) / 10;
 
-        steeringValue.textContent = this.value;
-    });
+steeringValue.textContent = this.value;
+});
 
-    // MOBILE BUTTON SIZE
-    const buttonSizeSelect =
-        document.getElementById("buttonSizeSelect");
+// MOBILE BUTTON SIZE
+const buttonSizeSelect =
+document.getElementById("buttonSizeSelect");
 
-    buttonSizeSelect.addEventListener("change", function() {
+buttonSizeSelect.addEventListener("change", function() {
 
-        const buttons =
-            document.querySelectorAll(".mobileButton");
+const buttons =
+document.querySelectorAll(".mobileButton");
 
-        buttons.forEach(button => {
+buttons.forEach(button => {
 
-            button.style.width = this.value;
-            button.style.height = this.value;
+button.style.width = this.value;
+button.style.height = this.value;
 
-        });
-    });
+});
+});
 
-    // FULLSCREEN
-    const fullscreenToggle =
-        document.getElementById("fullscreenToggle");
+// FULLSCREEN
+const fullscreenToggle =
+document.getElementById("fullscreenToggle");
 
-    fullscreenToggle.addEventListener("change", async function() {
+fullscreenToggle.addEventListener("change", async function() {
 
-        try {
+try {
 
-            if (this.checked) {
+if (this.checked) {
 
-                if (document.documentElement.requestFullscreen) {
-                    await document.documentElement.requestFullscreen();
-                }
+if (document.documentElement.requestFullscreen) {
+await document.documentElement.requestFullscreen();
+}
 
-            } else {
+} else {
 
-                if (document.fullscreenElement) {
-                    await document.exitFullscreen();
-                }
-            }
+if (document.fullscreenElement) {
+await document.exitFullscreen();
+}
+}
 
-        } catch (error) {
+} catch (error) {
 
-            console.log("Fullscreen not supported:", error);
+console.log("Fullscreen not supported:", error);
 
-            this.checked = !!document.fullscreenElement;
-        }
-    });
+this.checked = !!document.fullscreenElement;
+}
+});
 
-    // HEADLIGHT BUTTON
-    document.getElementById("settingsHeadlightButton")
-        .addEventListener("click", toggleHeadlights);
+// HEADLIGHT BUTTON
+document.getElementById("settingsHeadlightButton")
+.addEventListener("click", toggleHeadlights);
 }
 
 // =====================================================
@@ -1724,101 +1725,101 @@ let hornGain = null;
 
 function startEngineSound() {
 
-    if (!engineSoundEnabled) return;
+if (!engineSoundEnabled) return;
 
-    if (audioContext) {
+if (audioContext) {
 
-        if (audioContext.state === "suspended") {
-            audioContext.resume();
-        }
+if (audioContext.state === "suspended") {
+audioContext.resume();
+}
 
-        return;
-    }
+return;
+}
 
-    audioContext = new (
-        window.AudioContext ||
-        window.webkitAudioContext
-    )();
+audioContext = new (
+window.AudioContext ||
+window.webkitAudioContext
+)();
 
-    engineOscillator =
-        audioContext.createOscillator();
+engineOscillator =
+audioContext.createOscillator();
 
-    engineGain =
-        audioContext.createGain();
+engineGain =
+audioContext.createGain();
 
-    engineOscillator.type = "sawtooth";
+engineOscillator.type = "sawtooth";
 
-    engineOscillator.frequency.value = 65;
+engineOscillator.frequency.value = 65;
 
-    engineGain.gain.value = 0.018 * soundVolume;
+engineGain.gain.value = 0.018 * soundVolume;
 
-    engineOscillator.connect(engineGain);
+engineOscillator.connect(engineGain);
 
-    engineGain.connect(
-        audioContext.destination
-    );
+engineGain.connect(
+audioContext.destination
+);
 
-    engineOscillator.start();
+engineOscillator.start();
 }
 
 function updateEngineSound() {
 
-    if (!audioContext || !engineOscillator) {
-        return;
-    }
+if (!audioContext || !engineOscillator) {
+return;
+}
 
-    if (!engineSoundEnabled) return;
+if (!engineSoundEnabled) return;
 
-    const frequency =
-        65 + Math.abs(speed) * 100;
+const frequency =
+65 + Math.abs(speed) * 100;
 
-    engineOscillator.frequency.setTargetAtTime(
-        frequency,
-        audioContext.currentTime,
-        0.08
-    );
+engineOscillator.frequency.setTargetAtTime(
+frequency,
+audioContext.currentTime,
+0.08
+);
 }
 
 function playHorn() {
 
-    if (!engineSoundEnabled) return;
+if (!engineSoundEnabled) return;
 
-    startEngineSound();
+startEngineSound();
 
-    if (!audioContext || hornOscillator) return;
+if (!audioContext || hornOscillator) return;
 
-    hornOscillator =
-        audioContext.createOscillator();
+hornOscillator =
+audioContext.createOscillator();
 
-    hornGain =
-        audioContext.createGain();
+hornGain =
+audioContext.createGain();
 
-    hornOscillator.type = "square";
+hornOscillator.type = "square";
 
-    hornOscillator.frequency.value = 440;
+hornOscillator.frequency.value = 440;
 
-    hornGain.gain.value = 0.06 * soundVolume;
+hornGain.gain.value = 0.06 * soundVolume;
 
-    hornOscillator.connect(hornGain);
+hornOscillator.connect(hornGain);
 
-    hornGain.connect(
-        audioContext.destination
-    );
+hornGain.connect(
+audioContext.destination
+);
 
-    hornOscillator.start();
+hornOscillator.start();
 }
 
 function stopHorn() {
 
-    if (!hornOscillator) return;
+if (!hornOscillator) return;
 
-    hornOscillator.stop();
+hornOscillator.stop();
 
-    hornOscillator.disconnect();
-    hornGain.disconnect();
+hornOscillator.disconnect();
+hornGain.disconnect();
 
-    hornOscillator = null;
-    hornGain = null;
+hornOscillator = null;
+hornGain = null;
 }
 
 // =====================================================
@@ -1827,43 +1828,43 @@ function stopHorn() {
 
 window.addEventListener("keydown", function(event) {
 
-    const key = event.key.toLowerCase();
+const key = event.key.toLowerCase();
 
-    keys[key] = true;
+keys[key] = true;
 
-    if (
-        key.startsWith("arrow") ||
-        key === " "
-    ) {
-        event.preventDefault();
-    }
+if (
+key.startsWith("arrow") ||
+key === " "
+) {
+event.preventDefault();
+}
 
-    if (key === "c" && !event.repeat) {
+if (key === "c" && !event.repeat) {
 
-        cameraMode =
-            (cameraMode + 1) % 2;
-    }
+cameraMode =
+(cameraMode + 1) % 2;
+}
 
-    if (key === "n" && !event.repeat) {
-        toggleNightMode();
-    }
+if (key === "n" && !event.repeat) {
+toggleNightMode();
+}
 
-    if (key === "l" && !event.repeat) {
-        toggleHeadlights();
-    }
+if (key === "l" && !event.repeat) {
+toggleHeadlights();
+}
 
-    if (
-        key === "w" ||
-        key === "arrowup" ||
-        key === "shift"
-    ) {
-        startEngineSound();
-    }
+if (
+key === "w" ||
+key === "arrowup" ||
+key === "shift"
+) {
+startEngineSound();
+}
 });
 
 window.addEventListener("keyup", function(event) {
 
-    keys[event.key.toLowerCase()] = false;
+keys[event.key.toLowerCase()] = false;
 });
 
 // =====================================================
@@ -1872,47 +1873,47 @@ window.addEventListener("keyup", function(event) {
 
 function connectButton(id, key) {
 
-    const button =
-        document.getElementById(id);
+const button =
+document.getElementById(id);
 
-    if (!button) return;
+if (!button) return;
 
-    button.addEventListener(
-        "pointerdown",
-        function(event) {
+button.addEventListener(
+"pointerdown",
+function(event) {
 
-            event.preventDefault();
+event.preventDefault();
 
-            keys[key] = true;
+keys[key] = true;
 
-            startEngineSound();
+startEngineSound();
 
-            button.setPointerCapture?.(
-                event.pointerId
-            );
-        }
-    );
+button.setPointerCapture?.(
+event.pointerId
+);
+}
+);
 
-    function release(event) {
+function release(event) {
 
-        if (event) {
-            event.preventDefault();
-        }
+if (event) {
+event.preventDefault();
+}
 
-        keys[key] = false;
-    }
+keys[key] = false;
+}
 
-    button.addEventListener("pointerup", release);
+button.addEventListener("pointerup", release);
 
-    button.addEventListener(
-        "pointercancel",
-        release
-    );
+button.addEventListener(
+"pointercancel",
+release
+);
 
-    button.addEventListener(
-        "lostpointercapture",
-        release
-    );
+button.addEventListener(
+"lostpointercapture",
+release
+);
 }
 
 connectButton("gasButton", "w");
@@ -1923,74 +1924,74 @@ connectButton("nitroButton", "shift");
 
 // CAMERA BUTTON
 const cameraButton =
-    document.getElementById("cameraButton");
+document.getElementById("cameraButton");
 
 if (cameraButton) {
 
-    cameraButton.addEventListener(
-        "click",
-        function() {
+cameraButton.addEventListener(
+"click",
+function() {
 
-            cameraMode =
-                (cameraMode + 1) % 2;
-        }
-    );
+cameraMode =
+(cameraMode + 1) % 2;
+}
+);
 }
 
 // NIGHT BUTTON
 const nightButton =
-    document.getElementById("nightButton");
+document.getElementById("nightButton");
 
 if (nightButton) {
 
-    nightButton.addEventListener(
-        "click",
-        toggleNightMode
-    );
+nightButton.addEventListener(
+"click",
+toggleNightMode
+);
 }
 
 // HEADLIGHT BUTTON
 const headlightButton =
-    document.getElementById("headlightButton");
+document.getElementById("headlightButton");
 
 if (headlightButton) {
 
-    headlightButton.addEventListener(
-        "click",
-        toggleHeadlights
-    );
+headlightButton.addEventListener(
+"click",
+toggleHeadlights
+);
 }
 
 // HORN BUTTON
 const hornButton =
-    document.getElementById("horn");
+document.getElementById("horn");
 
 if (hornButton) {
 
-    hornButton.addEventListener(
-        "pointerdown",
-        function(event) {
+hornButton.addEventListener(
+"pointerdown",
+function(event) {
 
-            event.preventDefault();
+event.preventDefault();
 
-            playHorn();
-        }
-    );
+playHorn();
+}
+);
 
-    hornButton.addEventListener(
-        "pointerup",
-        stopHorn
-    );
+hornButton.addEventListener(
+"pointerup",
+stopHorn
+);
 
-    hornButton.addEventListener(
-        "pointerleave",
-        stopHorn
-    );
+hornButton.addEventListener(
+"pointerleave",
+stopHorn
+);
 
-    hornButton.addEventListener(
-        "pointercancel",
-        stopHorn
-    );
+hornButton.addEventListener(
+"pointercancel",
+stopHorn
+);
 }
 
 // =====================================================
@@ -1999,15 +2000,15 @@ if (hornButton) {
 
 window.addEventListener("resize", function() {
 
-    camera.aspect =
-        window.innerWidth / window.innerHeight;
+camera.aspect =
+window.innerWidth / window.innerHeight;
 
-    camera.updateProjectionMatrix();
+camera.updateProjectionMatrix();
 
-    renderer.setSize(
-        window.innerWidth,
-        window.innerHeight
-    );
+renderer.setSize(
+window.innerWidth,
+window.innerHeight
+);
 });
 
 // =====================================================
@@ -2015,34 +2016,35 @@ window.addEventListener("resize", function() {
 // =====================================================
 
 let lastFrameTime = 0;
+let previousFrameTimestamp = 0;
 function updateDashboard() {
 
-    const speedValue = document.getElementById("speedValue");
-    const rpmValue = document.getElementById("rpmValue");
-    const gearValue = document.getElementById("gearValue");
-    const fuelValue = document.getElementById("fuelValue");
-    const nitroStatus = document.getElementById("nitroStatus");
+const speedValue = document.getElementById("speedValue");
+const rpmValue = document.getElementById("rpmValue");
+const gearValue = document.getElementById("gearValue");
+const fuelValue = document.getElementById("fuelValue");
+const nitroStatus = document.getElementById("nitroStatus");
 
-    const kmh = Math.round(Math.abs(speed) * 120);
+const kmh = Math.round(Math.abs(speed) * 120);
 
-    if (speedValue) speedValue.textContent = kmh;
-    if (rpmValue) rpmValue.textContent =
-        Math.round(800 + Math.abs(speed) * 4000);
+if (speedValue) speedValue.textContent = kmh;
+if (rpmValue) rpmValue.textContent =
+Math.round(800 + Math.abs(speed) * 4000);
 
-    if (gearValue) {
-        gearValue.textContent =
-            kmh === 0 ? "N" :
-            kmh < 40 ? "1" :
-            kmh < 80 ? "2" :
-            kmh < 130 ? "3" : "4";
-    }
+if (gearValue) {
+gearValue.textContent =
+kmh === 0 ? "N" :
+kmh < 40 ? "1" :
+kmh < 80 ? "2" :
+kmh < 130 ? "3" : "4";
+}
 
-    if (fuelValue) fuelValue.textContent = "100%";
+if (fuelValue) fuelValue.textContent = "100%";
 
-    if (nitroStatus) {
-        nitroStatus.textContent =
-            keys["shift"] ? "NITRO ACTIVE" : "NITRO READY";
-    }
+if (nitroStatus) {
+nitroStatus.textContent =
+keys["shift"] ? "NITRO ACTIVE" : "NITRO READY";
+}
 }
 
 // =====================================================
@@ -2051,76 +2053,192 @@ function updateDashboard() {
 
 function animate(timestamp = 0) {
 
-    requestAnimationFrame(animate);
+requestAnimationFrame(animate);
 
-    const frameInterval = 1000 / targetFPS;
+const frameInterval = 1000 / targetFPS;
 
-    if (timestamp - lastFrameTime < frameInterval) {
-        return;
-    }
+if (timestamp - lastFrameTime < frameInterval) {
+return;
+}
 
-    lastFrameTime = timestamp;
+lastFrameTime = timestamp;
 
-    updateCar();
+updateCar();
 
-    updateDashboard();
+updateDashboard();
 
-    updateCamera();
+updateCamera();
 
-    updatePedestrians();
+updatePedestrians();
 
-    updateTraffic();
+updateTraffic();
 
-    updateTrafficLights();
+updateTrafficLights();
 
-    updateEngineSound();
+updateEngineSound();
 
-    drawFullMap();
+const deltaTime = previousFrameTimestamp === 0
+    ? 1 / targetFPS
+    : (timestamp - previousFrameTimestamp) / 1000;
 
-    renderer.render(scene, camera);
+previousFrameTimestamp = timestamp;
+
+updateMission(deltaTime);
+
+// updateCheckpointMarkers();
+
+updateMissionArrow();
+
+renderer.render(scene, camera);
 }
 
 // =====================================================
 // START GAME
 // =====================================================
 
-// CREATE SETTINGS
-createGameSettings();
-
-// START ANIMATION
-
-animate();
-
-updateCamera();
-
-updatePedestrians();
-
-console.log(
-    "BUGATTI CHIRON CITY DRIVE READY!"
-);
 // =====================================================
-// UPDATE 7 - RACING MISSIONS
+// UPDATE 7 - THREE MISSION SYSTEM
+// COMPACT MISSION SELECT + HUD
 // =====================================================
 
-const missionCheckpoints = [
-    new THREE.Vector3(0, 0, -200),
-    new THREE.Vector3(300, 0, -300),
-    new THREE.Vector3(600, 0, 0),
-    new THREE.Vector3(300, 0, 300)
-];
+const missionData = {
+
+    city: {
+        name: "CITY SPRINT",
+        checkpoints: [
+            [0, 0, -200],
+            [300, 0, -300],
+            [600, 0, 0],
+            [300, 0, 300]
+        ],
+        time: 120,
+        reward: 100
+    },
+
+    time: {
+        name: "TIME TRIAL",
+        checkpoints: [
+            [0, 0, -200],
+            [-300, 0, -300],
+            [-600, 0, 0],
+            [-300, 0, 300],
+            [0, 0, 600],
+            [300, 0, 300]
+        ],
+        time: 90,
+        reward: 200
+    },
+
+    race: {
+        name: "CHECKPOINT RACE",
+        checkpoints: [
+            [0, 0, -200],
+            [300, 0, -300],
+            [600, 0, 0],
+            [300, 0, 300],
+            [0, 0, 600],
+            [-300, 0, 300],
+            [-600, 0, 0],
+            [-300, 0, -300]
+        ],
+        time: 180,
+        reward: 300
+    }
+
+};
+
+let selectedMission = "city";
+let missionCheckpoints = [];
+// =====================================================
+// MISSION VARIABLES
+// =====================================================
 
 let missionActive = false;
 let missionCompleted = false;
+
 let currentCheckpoint = 0;
-let missionTime = 120;
+let missionTime = 0;
+let missionEndTime = 0;
 let missionPoints = 0;
 
 const checkpointMarkers = [];
-function createCheckpoint(position, number) {
+// =====================================================
+// COIN SYSTEM - MAIN MENU ONLY
+// =====================================================
+
+let totalCoins = Math.max(
+    0,
+    Number(localStorage.getItem("bugattiCoins")) || 0
+);
+
+let missionReward = 0;
+
+function updateCoinUI() {
+
+    let coinDisplay = document.getElementById("coinDisplay");
+
+    if (!coinDisplay) {
+
+        coinDisplay = document.createElement("div");
+
+        coinDisplay.id = "coinDisplay";
+
+        coinDisplay.style.cssText = `
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            padding: 12px 20px;
+            background: rgba(0,0,0,0.85);
+            border: 2px solid #ffd700;
+            border-radius: 12px;
+            color: #ffd700;
+            font-size: 22px;
+            font-weight: bold;
+            font-family: Arial;
+            z-index: 150;
+        `;
+
+        document.getElementById("startScreen")
+            .appendChild(coinDisplay);
+    }
+
+    coinDisplay.textContent = "🪙 " + totalCoins;
+}
+
+updateCoinUI();
+
+// =====================================================
+// USE EXISTING HTML MISSION HUD
+// =====================================================
+
+const missionHUD = document.getElementById("missionPanel");
+
+
+// =====================================================
+// CHECKPOINT ARROW
+// =====================================================
+
+const checkpointArrow = new THREE.ArrowHelper(
+    new THREE.Vector3(0, 0, -1),
+    new THREE.Vector3(0, 5, 0),
+    10,
+    0xff0000,
+    3,
+    2
+);
+
+scene.add(checkpointArrow);
+checkpointArrow.visible = false;
+
+
+// =====================================================
+// CREATE CHECKPOINT
+// =====================================================
+
+function createCheckpoint(position) {
 
     const checkpoint = new THREE.Group();
 
-    // CHECKPOINT RING
     const ring = new THREE.Mesh(
         new THREE.TorusGeometry(12, 1.2, 12, 40),
         new THREE.MeshBasicMaterial({
@@ -2131,71 +2249,394 @@ function createCheckpoint(position, number) {
     ring.position.y = 8;
     checkpoint.add(ring);
 
-    // CHECKPOINT POLES
     const poleMaterial = new THREE.MeshBasicMaterial({
         color: 0x00ffff
     });
 
-    const pole1 = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.4, 0.4, 14, 8),
-        poleMaterial
-    );
+    for (const x of [-9, 9]) {
 
-    pole1.position.set(-9, 7, 0);
-    checkpoint.add(pole1);
+        const pole = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.4, 0.4, 14, 8),
+            poleMaterial
+        );
 
-    const pole2 = pole1.clone();
+        pole.position.set(x, 7, 0);
+        checkpoint.add(pole);
+    }
 
-    pole2.position.set(9, 7, 0);
-    checkpoint.add(pole2);
-
-    checkpoint.position.set(
-        position.x,
-        0,
-        position.z
-    );
+    checkpoint.position.copy(position);
 
     scene.add(checkpoint);
 
     checkpointMarkers.push(checkpoint);
 }
 
-// START MISSION
+
+// =====================================================
+// COMPACT MISSION SELECT PANEL
+// =====================================================
+
+const missionSelectPanel = document.createElement("div");
+
+missionSelectPanel.id = "missionSelectPanel";
+
+missionSelectPanel.style.cssText = `
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:310px;
+max-width:90%;
+padding:20px;
+background:rgba(3,12,28,0.96);
+border:2px solid #00ccff;
+border-radius:15px;
+color:white;
+font-family:Arial,sans-serif;
+text-align:center;
+z-index:10000;
+display:none;
+box-shadow:0 0 25px rgba(0,180,255,0.35);
+`;
+
+missionSelectPanel.innerHTML = `
+
+<h2 style="color:#00ccff;margin-bottom:15px;">
+🏁 RACING MISSIONS
+</h2>
+
+<button class="missionChoice" data-mission="city">
+CITY SPRINT<br>
+<small>4 CHECKPOINTS | 120 SEC</small>
+</button>
+
+<button class="missionChoice" data-mission="time">
+TIME TRIAL<br>
+<small>6 CHECKPOINTS | 90 SEC</small>
+</button>
+
+<button class="missionChoice" data-mission="race">
+CHECKPOINT RACE<br>
+<small>8 CHECKPOINTS | 180 SEC</small>
+</button>
+
+<h3 id="selectedMissionText"
+style="color:#00ccff;margin:15px 0;">
+CITY SPRINT
+</h3>
+
+<button id="startMissionButton">
+START RACE
+</button>
+
+<button id="closeMissionButton">
+CLOSE
+</button>
+
+`;
+
+document.body.appendChild(missionSelectPanel);
+
+
+// BUTTON STYLES
+
+const missionStyle = document.createElement("style");
+
+missionStyle.textContent = `
+
+#missionSelectPanel .missionChoice {
+width:100%;
+padding:12px;
+margin:6px 0;
+background:#172b45;
+color:white;
+border:2px solid #44566e;
+border-radius:8px;
+font-weight:bold;
+cursor:pointer;
+}
+
+#missionSelectPanel .missionChoice small {
+color:#8edfff;
+}
+
+#missionSelectPanel #startMissionButton {
+width:100%;
+padding:13px;
+margin-top:8px;
+background:#0875e8;
+color:white;
+border:0;
+border-radius:8px;
+font-size:17px;
+font-weight:bold;
+cursor:pointer;
+}
+
+#missionSelectPanel #closeMissionButton {
+width:100%;
+padding:10px;
+margin-top:8px;
+background:#333;
+color:white;
+border:0;
+border-radius:8px;
+cursor:pointer;
+}
+
+`;
+
+document.head.appendChild(missionStyle);
+
+
+// =====================================================
+// SELECT MISSION
+// =====================================================
+
+document.querySelectorAll(".missionChoice").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        selectedMission = this.dataset.mission;
+
+        document.querySelectorAll(".missionChoice")
+        .forEach(b => {
+            b.style.borderColor = "#44566e";
+            b.style.background = "#172b45";
+        });
+
+        this.style.borderColor = "#00ccff";
+        this.style.background = "#07528a";
+
+        document.getElementById("selectedMissionText")
+        .textContent = missionData[selectedMission].name;
+
+    });
+
+});
+
+
+// =====================================================
+// OPEN MISSION SELECT
+// =====================================================
 
 function startCitySprint() {
+
+    missionSelectPanel.style.display = "block";
+
+    missionHUD.style.display = "none";
+
+    document.getElementById("startScreen").style.display = "none";
+
+    document.getElementById("missionResult").style.display = "none";
+
+}
+
+window.startCitySprint = startCitySprint;
+
+
+// CLOSE MISSION SELECT
+
+document.getElementById("closeMissionButton")
+.addEventListener("click", function() {
+
+    missionSelectPanel.style.display = "none";
+
+    document.getElementById("startScreen").style.display = "flex";
+
+});
+
+
+// =====================================================
+// MISSION RESULT PANEL
+// =====================================================
+
+const missionResult = document.createElement("div");
+
+missionResult.id = "missionResult";
+
+missionResult.style.cssText = `
+position:fixed;
+inset:0;
+display:none;
+align-items:center;
+justify-content:center;
+background:rgba(0,0,0,0.85);
+z-index:11000;
+font-family:Arial;
+color:white;
+text-align:center;
+`;
+
+missionResult.innerHTML = `
+
+<div style="
+background:#101a2b;
+padding:25px;
+border-radius:15px;
+border:2px solid #00ccff;
+width:85%;
+max-width:350px;
+">
+
+<h2 id="resultTitle" style="color:#00ff88;">
+MISSION COMPLETE!
+</h2>
+
+<h2 id="resultPoints" style="margin:20px;">
+500 POINTS
+</h2>
+
+<button id="retryMission"
+style="width:100%;padding:13px;background:#0875e8;color:white;border:0;border-radius:8px;">
+PLAY AGAIN
+</button>
+
+<br><br>
+
+<button id="backMission"
+style="width:100%;padding:13px;background:#333;color:white;border:0;border-radius:8px;">
+MISSION SELECT
+</button>
+
+</div>
+
+`;
+
+document.body.appendChild(missionResult);
+
+
+// =====================================================
+// START SELECTED MISSION
+// =====================================================
+
+function startSelectedMission() {
+
+    const data = missionData[selectedMission];
+
+    missionCheckpoints = data.checkpoints.map(
+        p => new THREE.Vector3(p[0], p[1], p[2])
+    );
+
+    checkpointMarkers.forEach(marker => {
+        scene.remove(marker);
+    });
+
+    checkpointMarkers.length = 0;
+
+    missionCheckpoints.forEach(position => {
+        createCheckpoint(position);
+    });
 
     missionActive = true;
     missionCompleted = false;
 
     currentCheckpoint = 0;
-    missionTime = 120;
 
-    document.getElementById("missionPanel").style.display = "block";
+    missionTime = data.time;
+
+    missionEndTime = Date.now() + data.time * 1000;
+
+    missionPoints = 0;
+
+    // RESET CAR
+
+    car.position.set(0, 0, 80);
+
+    heading = 0;
+    speed = 0;
+    steering = 0;
+
+    car.rotation.y = Math.PI;
+
+    // SHOW HUD
+
+    missionSelectPanel.style.display = "none";
+
+    missionResult.style.display = "none";
+
+    missionHUD.style.display = "block";
+
+    document.getElementById("missionStatus")
+    .textContent = "RACE STARTED!";
 
     updateMissionUI();
 
 }
 
-// UPDATE MISSION
+document.getElementById("startMissionButton")
+.addEventListener("click", startSelectedMission);
 
-function updateMission() {
 
-    if (!missionActive || missionCompleted) return;
+// =====================================================
+// MISSION ARROW
+// =====================================================
 
-    missionTime -= 1 / 60;
+function updateMissionArrow() {
 
-    if (missionTime <= 0) {
+    if (!missionActive || missionCompleted) {
 
-        missionTime = 0;
-        missionActive = false;
-
-        document.getElementById("missionStatus").textContent =
-            "TIME UP! TRY AGAIN";
-
+        checkpointArrow.visible = false;
         return;
+
     }
 
     const target = missionCheckpoints[currentCheckpoint];
+
+    if (!target) return;
+
+    const direction = new THREE.Vector3(
+        target.x - car.position.x,
+        0,
+        target.z - car.position.z
+    );
+
+    if (direction.length() < 0.1) return;
+
+    direction.normalize();
+
+    checkpointArrow.position.set(
+        car.position.x,
+        car.position.y + 6,
+        car.position.z
+    );
+
+    checkpointArrow.setDirection(direction);
+
+    checkpointArrow.visible = true;
+
+}
+
+
+// =====================================================
+// FINISH MISSION
+// =====================================================
+
+
+
+// =====================================================
+// UPDATE MISSION
+// =====================================================
+
+function updateMission(deltaTime) {
+
+    if (!missionActive || missionCompleted) return;
+
+    missionTime = Math.max(
+        0,
+        (missionEndTime - Date.now()) / 1000
+    );
+
+    if (missionTime <= 0) {
+
+        finishMission(false);
+        return;
+
+    }
+
+    const target = missionCheckpoints[currentCheckpoint];
+
+    if (!target) return;
 
     const distance = Math.hypot(
         car.position.x - target.x,
@@ -2206,60 +2647,69 @@ function updateMission() {
 
         currentCheckpoint++;
 
+        missionPoints += 100;
+
         if (currentCheckpoint >= missionCheckpoints.length) {
 
-            missionCompleted = true;
-            missionActive = false;
-
-            missionPoints += 500;
-
-            document.getElementById("missionStatus").textContent =
-                "🏆 MISSION COMPLETE! +500 POINTS";
-
+            finishMission(true);
             return;
+
         }
+
     }
 
     updateMissionUI();
+
 }
 
-// MISSION UI
+
+// =====================================================
+// UPDATE MISSION HUD
+// =====================================================
 
 function updateMissionUI() {
 
+    const total = missionCheckpoints.length;
+
+    const displayCheckpoint = missionCompleted
+        ? total
+        : Math.min(currentCheckpoint + 1, total);
+
     document.getElementById("missionTimer").textContent =
-        Math.ceil(missionTime) + "s";
+        Math.ceil(missionTime);
 
     document.getElementById("missionCheckpoint").textContent =
-        (currentCheckpoint + 1) + " / 4";
+        `${displayCheckpoint} / ${total}`;
 
     document.getElementById("missionPoints").textContent =
         missionPoints;
+
 }
 
-// UPDATE CHECKPOINT MARKERS
 
-function updateCheckpointMarkers() {
+// =====================================================
+// RESULT BUTTONS
+// =====================================================
 
-    checkpointMarkers.forEach((marker, index) => {
+document.getElementById("retryMission")
+.addEventListener("click", startSelectedMission);
 
-        marker.visible =
-            missionActive && index === currentCheckpoint;
+document.getElementById("backMission")
+.addEventListener("click", function() {
 
-        marker.rotation.y += 0.025;
+    missionActive = false;
+    missionCompleted = false;
 
-        const pulse = 1 + Math.sin(
-            performance.now() * 0.004
-        ) * 0.08;
+    missionHUD.style.display = "none";
 
-        marker.scale.set(pulse, pulse, pulse);
+    missionResult.style.display = "none";
 
-    });
-}
+    checkpointArrow.visible = false;
 
-// CONNECT MISSION BUTTON
+    missionSelectPanel.style.display = "block";
 
-window.startCitySprint = startCitySprint;
+});
+
 // =====================================================
 // UPDATE 8 - OPEN WORLD EXPANSION
 // =====================================================
@@ -2267,51 +2717,51 @@ window.startCitySprint = startCitySprint;
 // HIGHWAY MATERIALS
 
 const highwayMat = new THREE.MeshLambertMaterial({
-    color: 0x20252b
+color: 0x20252b
 });
 
 const bridgeMat = new THREE.MeshLambertMaterial({
-    color: 0x777777
+color: 0x777777
 });
 
 // EXTENDED HIGHWAYS
 
 function createHighway(x, z, horizontal) {
 
-    const road = new THREE.Mesh(
-        new THREE.BoxGeometry(
-            horizontal ? 3000 : 32,
-            0.15,
-            horizontal ? 32 : 3000
-        ),
-        highwayMat
-    );
+const road = new THREE.Mesh(
+new THREE.BoxGeometry(
+horizontal ? 3000 : 32,
+0.15,
+horizontal ? 32 : 3000
+),
+highwayMat
+);
 
-    road.position.set(x, 0.03, z);
+road.position.set(x, 0.03, z);
 
-    scene.add(road);
+scene.add(road);
 
-    // ROAD LINES
+// ROAD LINES
 
-    for (let i = -1400; i < 1400; i += 35) {
+for (let i = -1400; i < 1400; i += 35) {
 
-        const line = new THREE.Mesh(
-            new THREE.BoxGeometry(
-                horizontal ? 15 : 1,
-                0.08,
-                horizontal ? 1 : 15
-            ),
-            whiteMat
-        );
+const line = new THREE.Mesh(
+new THREE.BoxGeometry(
+horizontal ? 15 : 1,
+0.08,
+horizontal ? 1 : 15
+),
+whiteMat
+);
 
-        line.position.set(
-            horizontal ? i : x,
-            0.15,
-            horizontal ? z : i
-        );
+line.position.set(
+horizontal ? i : x,
+0.15,
+horizontal ? z : i
+);
 
-        scene.add(line);
-    }
+scene.add(line);
+}
 }
 
 createHighway(900, 0, false);
@@ -2326,32 +2776,32 @@ createHighway(0, -900, true);
 
 function createBridge(x, z) {
 
-    const bridge = new THREE.Mesh(
-        new THREE.BoxGeometry(100, 1, 35),
-        bridgeMat
-    );
+const bridge = new THREE.Mesh(
+new THREE.BoxGeometry(100, 1, 35),
+bridgeMat
+);
 
-    bridge.position.set(x, 2, z);
+bridge.position.set(x, 2, z);
 
-    scene.add(bridge);
+scene.add(bridge);
 
-    const railMaterial = makeMaterial(0xcccccc);
+const railMaterial = makeMaterial(0xcccccc);
 
-    for (const side of [-1, 1]) {
+for (const side of [-1, 1]) {
 
-        const rail = new THREE.Mesh(
-            new THREE.BoxGeometry(100, 3, 1),
-            railMaterial
-        );
+const rail = new THREE.Mesh(
+new THREE.BoxGeometry(100, 3, 1),
+railMaterial
+);
 
-        rail.position.set(
-            x,
-            4,
-            z + side * 17
-        );
+rail.position.set(
+x,
+4,
+z + side * 17
+);
 
-        scene.add(rail);
-    }
+scene.add(rail);
+}
 }
 
 createBridge(900, 300);
@@ -2364,44 +2814,44 @@ createBridge(-900, -300);
 
 function createPetrolStation(x, z) {
 
-    createBuilding(
-        x,
-        z,
-        65,
-        12,
-        55,
-        0xe0e0e0
-    );
+createBuilding(
+x,
+z,
+65,
+12,
+55,
+0xe0e0e0
+);
 
-    const roof = new THREE.Mesh(
-        new THREE.BoxGeometry(65, 2, 55),
-        makeMaterial(0xff3333)
-    );
+const roof = new THREE.Mesh(
+new THREE.BoxGeometry(65, 2, 55),
+makeMaterial(0xff3333)
+);
 
-    roof.position.set(x, 14, z);
+roof.position.set(x, 14, z);
 
-    scene.add(roof);
+scene.add(roof);
 
-    // FUEL PUMPS
+// FUEL PUMPS
 
-    for (let i = -15; i <= 15; i += 15) {
+for (let i = -15; i <= 15; i += 15) {
 
-        const pump = new THREE.Mesh(
-            new THREE.BoxGeometry(4, 8, 4),
-            makeMaterial(0xffffff)
-        );
+const pump = new THREE.Mesh(
+new THREE.BoxGeometry(4, 8, 4),
+makeMaterial(0xffffff)
+);
 
-        pump.position.set(x + i, 5, z + 38);
+pump.position.set(x + i, 5, z + 38);
 
-        scene.add(pump);
+scene.add(pump);
 
-        solidObjects.push({
-            x: x + i,
-            z: z + 38,
-            width: 4,
-            depth: 4
-        });
-    }
+solidObjects.push({
+x: x + i,
+z: z + 38,
+width: 4,
+depth: 4
+});
+}
 }
 
 createPetrolStation(1000, 250);
@@ -2413,27 +2863,27 @@ createPetrolStation(1000, 250);
 
 function createShowroom(x, z) {
 
-    createBuilding(
-        x,
-        z,
-        100,
-        22,
-        75,
-        0x168cff
-    );
+createBuilding(
+x,
+z,
+100,
+22,
+75,
+0x168cff
+);
 
-    const glass = new THREE.Mesh(
-        new THREE.BoxGeometry(80, 12, 2),
-        new THREE.MeshBasicMaterial({
-            color: 0x66ccff,
-            transparent: true,
-            opacity: 0.7
-        })
-    );
+const glass = new THREE.Mesh(
+new THREE.BoxGeometry(80, 12, 2),
+new THREE.MeshBasicMaterial({
+color: 0x66ccff,
+transparent: true,
+opacity: 0.7
+})
+);
 
-    glass.position.set(x, 10, z + 38);
+glass.position.set(x, 10, z + 38);
 
-    scene.add(glass);
+scene.add(glass);
 }
 
 createShowroom(-1000, 250);
@@ -2445,35 +2895,35 @@ createShowroom(-1000, 250);
 
 function createAirport() {
 
-    const runway = new THREE.Mesh(
-        new THREE.BoxGeometry(120, 0.2, 700),
-        roadMat
-    );
+const runway = new THREE.Mesh(
+new THREE.BoxGeometry(120, 0.2, 700),
+roadMat
+);
 
-    runway.position.set(-1150, 0.05, -850);
+runway.position.set(-1150, 0.05, -850);
 
-    scene.add(runway);
+scene.add(runway);
 
-    for (let z = -1180; z < -500; z += 35) {
+for (let z = -1180; z < -500; z += 35) {
 
-        const line = new THREE.Mesh(
-            new THREE.BoxGeometry(3, 0.1, 18),
-            whiteMat
-        );
+const line = new THREE.Mesh(
+new THREE.BoxGeometry(3, 0.1, 18),
+whiteMat
+);
 
-        line.position.set(-1150, 0.17, z);
+line.position.set(-1150, 0.17, z);
 
-        scene.add(line);
-    }
+scene.add(line);
+}
 
-    createBuilding(
-        -1300,
-        -850,
-        100,
-        25,
-        130,
-        0xb0bec5
-    );
+createBuilding(
+-1300,
+-850,
+100,
+25,
+130,
+0xb0bec5
+);
 }
 
 createAirport();
@@ -2486,8 +2936,8 @@ createAirport();
 const sandMat = makeMaterial(0xf4d58d);
 
 const beach = new THREE.Mesh(
-    new THREE.PlaneGeometry(600, 350),
-    sandMat
+new THREE.PlaneGeometry(600, 350),
+sandMat
 );
 
 beach.rotation.x = -Math.PI / 2;
@@ -2503,22 +2953,22 @@ scene.add(beach);
 
 function createPark(x, z) {
 
-    const park = new THREE.Mesh(
-        new THREE.BoxGeometry(180, 0.15, 180),
-        makeMaterial(0x32a852)
-    );
+const park = new THREE.Mesh(
+new THREE.BoxGeometry(180, 0.15, 180),
+makeMaterial(0x32a852)
+);
 
-    park.position.set(x, 0.05, z);
+park.position.set(x, 0.05, z);
 
-    scene.add(park);
+scene.add(park);
 
-    for (let i = 0; i < 15; i++) {
+for (let i = 0; i < 15; i++) {
 
-        const tx = x + random(-75, 75);
-        const tz = z + random(-75, 75);
+const tx = x + random(-75, 75);
+const tz = z + random(-75, 75);
 
-        createTree(tx, tz);
-    }
+createTree(tx, tz);
+}
 }
 
 createPark(1000, -600);
@@ -2531,207 +2981,43 @@ createPark(-1000, 600);
 
 function createRacingTrack(x, z) {
 
-    const track = new THREE.Mesh(
-        new THREE.RingGeometry(85, 115, 64),
-        roadMat
-    );
+const track = new THREE.Mesh(
+new THREE.RingGeometry(85, 115, 64),
+roadMat
+);
 
-    track.rotation.x = -Math.PI / 2;
+track.rotation.x = -Math.PI / 2;
 
-    track.position.set(x, 0.1, z);
+track.position.set(x, 0.1, z);
 
-    scene.add(track);
+scene.add(track);
 
-    const center = new THREE.Mesh(
-        new THREE.CircleGeometry(85, 64),
-        makeMaterial(0x32a852)
-    );
+const center = new THREE.Mesh(
+new THREE.CircleGeometry(85, 64),
+makeMaterial(0x32a852)
+);
 
-    center.rotation.x = -Math.PI / 2;
+center.rotation.x = -Math.PI / 2;
 
-    center.position.set(x, 0.08, z);
+center.position.set(x, 0.08, z);
 
-    scene.add(center);
+scene.add(center);
 }
 
 createRacingTrack(-1000, -200);
 
 console.log("UPDATE 8 OPEN WORLD READY!");
 
-// ============================================
-// BUGATTI CITY FULL SCREEN WORLD MAP
-// PRESS M TO OPEN / CLOSE
-// ============================================
+// =====================================================
+// FINAL GAME START
+// =====================================================
 
-let fullMapOpen = false;
+createGameSettings();
 
-const fullMap = document.createElement("canvas");
+updateCamera();
 
-fullMap.style.cssText = `
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 99999;
-    display: none;
-    background: #456b3c;
-`;
+updatePedestrians();
 
-document.body.appendChild(fullMap);
+animate();
 
-const mapCtx = fullMap.getContext("2d");
-
-function resizeFullMap() {
-    fullMap.width = window.innerWidth;
-    fullMap.height = window.innerHeight;
-}
-
-resizeFullMap();
-
-window.addEventListener("resize", resizeFullMap);
-
-// OPEN / CLOSE MAP
-
-function toggleFullMap() {
-
-    fullMapOpen = !fullMapOpen;
-
-    fullMap.style.display =
-        fullMapOpen ? "block" : "none";
-
-    if (fullMapOpen) {
-        resizeFullMap();
-        drawFullMap();
-    }
-}
-
-// KEYBOARD
-
-window.addEventListener("keydown", function(event) {
-
-    if (event.key.toLowerCase() === "m" && !event.repeat) {
-        toggleFullMap();
-    }
-
-    if (event.key === "Escape" && fullMapOpen) {
-        toggleFullMap();
-    }
-
-});
-
-// DRAW MAP
-
-function drawFullMap() {
-
-    if (!fullMapOpen) return;
-
-    const ctx = mapCtx;
-
-    const w = fullMap.width;
-    const h = fullMap.height;
-
-    ctx.clearRect(0, 0, w, h);
-
-    ctx.fillStyle = "#456b3c";
-    ctx.fillRect(0, 0, w, h);
-
-    const scale = Math.min(
-        (w - 100) / 1500,
-        (h - 130) / 1500
-    );
-
-    ctx.save();
-
-    ctx.translate(w / 2, h / 2);
-    ctx.scale(scale, scale);
-
-    // CITY GROUND
-
-    ctx.fillStyle = "#527b47";
-    ctx.fillRect(-750, -750, 1500, 1500);
-
-    // ROADS
-
-    ctx.fillStyle = "#292929";
-
-    roadPositions.forEach(pos => {
-
-        ctx.fillRect(pos - 14, -750, 28, 1500);
-
-        ctx.fillRect(-750, pos - 14, 1500, 28);
-
-    });
-
-    // BUILDINGS
-
-    ctx.fillStyle = "#c5d4dc";
-
-    buildings.forEach(obj => {
-
-        ctx.fillRect(
-            obj.x - obj.width / 2,
-            obj.z - obj.depth / 2,
-            obj.width,
-            obj.depth
-        );
-
-    });
-
-    // BUGATTI BLUE ARROW
-
-    ctx.save();
-
-    ctx.translate(
-        car.position.x,
-        car.position.z
-    );
-
-    ctx.rotate(Math.PI - heading);
-
-    // ARROW
-
-    ctx.fillStyle = "#003b70";
-
-    ctx.beginPath();
-    ctx.moveTo(0, -30);
-    ctx.lineTo(-15, 15);
-    ctx.lineTo(0, 8);
-    ctx.lineTo(15, 15);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.fillStyle = "#00eaff";
-
-    ctx.beginPath();
-    ctx.moveTo(0, -25);
-    ctx.lineTo(-10, 12);
-    ctx.lineTo(0, 6);
-    ctx.lineTo(10, 12);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.restore();
-
-    ctx.restore();
-
-    // TITLE
-
-    ctx.fillStyle = "white";
-    ctx.font = "bold 25px Arial";
-
-    ctx.fillText(
-        "BUGATTI CITY WORLD MAP",
-        25,
-        40
-    );
-
-    ctx.font = "16px Arial";
-
-    ctx.fillText(
-        "PRESS M OR ESC TO CLOSE",
-        25,
-        70
-    );
-}
-
-console.log("WORLD MAP READY!");
+console.log("BUGATTI CHIRON CITY DRIVE READY!");

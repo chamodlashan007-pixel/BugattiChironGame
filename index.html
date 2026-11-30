@@ -15,14 +15,22 @@
     box-sizing: border-box;
 }
 
-body {
+html, body {
+    width: 100%;
+    height: 100%;
     overflow: hidden;
     background: #050816;
     font-family: Arial, sans-serif;
+    overscroll-behavior: none;
 }
 
 canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     display: block;
+    touch-action: none;
 }
 
 /* MAIN MENU */
@@ -206,6 +214,55 @@ h1 {
     color: #168cff;
 }
 
+/* DASHBOARD */
+
+#carDashboard {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 50;
+
+    display: flex;
+    gap: 8px;
+    padding: 10px;
+
+    background: rgba(0, 8, 20, 0.85);
+    border: 1px solid #168cff;
+    border-radius: 12px;
+
+    color: white;
+}
+
+.dashboardBox {
+    min-width: 65px;
+    text-align: center;
+}
+
+.dashboardLabel {
+    color: #168cff;
+    font-size: 10px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.dashboardBox span,
+#gearValue {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.dashboardBox small {
+    font-size: 9px;
+    color: #aaa;
+}
+
+#nitroStatus {
+    color: #00eaff;
+    font-size: 10px;
+    font-weight: bold;
+    align-self: center;
+}
+
 /* MOBILE CONTROLS */
 
 #mobileControls {
@@ -247,6 +304,42 @@ h1 {
     background: #0875e8;
 }
 
+/* RACING MISSION HUD */
+
+#missionPanel {
+    display: none;
+    position: fixed;
+    top: 100px;
+    left: 20px;
+    z-index: 500;
+
+    width: 230px;
+    padding: 15px;
+
+    background: rgba(0,0,0,0.85);
+    color: white;
+
+    border: 2px solid #00ccff;
+    border-radius: 12px;
+    font-family: Arial, sans-serif;
+}
+
+#missionPanel h2 {
+    color: #00ccff;
+    margin-bottom: 8px;
+}
+
+#missionPanel p {
+    margin: 8px 0;
+}
+
+#missionStatus {
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+/* MOBILE */
+
 @media (max-width: 600px) {
 
     h1 {
@@ -261,21 +354,24 @@ h1 {
         font-size: 28px;
     }
 
+    #carDashboard {
+        top: 5px;
+        right: 5px;
+        gap: 5px;
+        padding: 6px;
+    }
+
+    .dashboardBox {
+        min-width: 48px;
+    }
+
+    .dashboardBox span,
+    #gearValue {
+        font-size: 16px;
+    }
 }
 
-
-/* MOBILE LANDSCAPE SUPPORT */
-
-html, body {
-    width: 100%;
-    height: 100%;
-    min-height: 100%;
-    overscroll-behavior: none;
-}
-
-canvas {
-    touch-action: none;
-}
+/* MOBILE LANDSCAPE */
 
 @media (max-width: 900px) and (orientation: landscape) {
 
@@ -316,6 +412,13 @@ canvas {
         max-height: 94vh;
         overflow-y: auto;
     }
+
+    #missionPanel {
+        top: 65px;
+        left: 8px;
+        width: 190px;
+        padding: 10px;
+    }
 }
 
 </style>
@@ -351,9 +454,11 @@ canvas {
         <button class="menuButton" id="playButton">
             ▶ PLAY GAME
         </button>
+
         <button class="menuButton" id="missionButton">
-    🏁 RACING MISSIONS
-</button>
+            🏁 RACING MISSIONS
+        </button>
+
         <button class="menuButton" id="garageButton">
             🚘 GARAGE
         </button>
@@ -383,36 +488,30 @@ canvas {
         <h2>SELECT YOUR CAR</h2>
 
         <div class="carOption">
-
             <h3>🔵 BUGATTI CHIRON</h3>
 
             <button class="menuButton"
             onclick="selectGarageCar('bugatti')">
                 SELECT BUGATTI
             </button>
-
         </div>
 
         <div class="carOption">
-
             <h3>🟡 LAMBORGHINI AVENTADOR</h3>
 
             <button class="menuButton"
             onclick="selectGarageCar('lamborghini')">
                 SELECT LAMBORGHINI
             </button>
-
         </div>
 
         <div class="carOption">
-
             <h3>🔴 FERRARI 488</h3>
 
             <button class="menuButton"
             onclick="selectGarageCar('ferrari')">
                 SELECT FERRARI
             </button>
-
         </div>
 
         <p id="selectedCarText">
@@ -441,21 +540,9 @@ canvas {
             🌙 TOGGLE NIGHT MODE
         </button>
 
-<button
-    class="menuButton"
-    id="settingsBackButton"
-    style="
-        position: fixed;
-        top: 15px;
-        left: 15px;
-        z-index: 12000;
-        width: 120px;
-        background: #0875e8;
-        color: white;
-    "
->
-    ← BACK
-</button>
+        <button class="menuButton" id="settingsBackButton">
+            ← BACK
+        </button>
 
     </div>
 
@@ -478,134 +565,92 @@ canvas {
     </p>
 
 </div>
-<!-- REALISTIC CAR DASHBOARD -->
+
+<!-- DASHBOARD -->
 
 <div id="carDashboard">
 
     <div class="dashboardBox">
-
         <div class="dashboardLabel">SPEED</div>
         <div>
             <span id="speedValue">0</span>
             <small>KM/H</small>
         </div>
-
     </div>
 
     <div class="dashboardBox">
-
         <div class="dashboardLabel">RPM</div>
         <div>
             <span id="rpmValue">800</span>
             <small>RPM</small>
         </div>
-
     </div>
 
     <div class="dashboardBox">
-
         <div class="dashboardLabel">GEAR</div>
         <div id="gearValue">N</div>
-
     </div>
 
     <div class="dashboardBox">
-
         <div class="dashboardLabel">FUEL</div>
         <div id="fuelValue">100%</div>
-
     </div>
 
     <div id="nitroStatus">NITRO READY</div>
 
 </div>
+
 <!-- MOBILE CONTROLS -->
 
 <div id="mobileControls">
 
     <div class="controlGroup">
-
         <button class="mobileButton" id="leftButton">◀</button>
-
         <button class="mobileButton" id="rightButton">▶</button>
-
         <button class="mobileButton" id="cameraButton">C</button>
-
     </div>
 
     <div class="controlGroup">
-
         <button class="mobileButton" id="brakeButton">▼</button>
-
         <button class="mobileButton" id="gasButton">▲</button>
-
         <button class="mobileButton" id="nitroButton">⚡</button>
-
     </div>
+
+</div>
+
+<!-- SINGLE MISSION HUD -->
+
+<div id="missionPanel">
+
+    <h2>🏁 CITY SPRINT</h2>
+
+    <p>
+        TIME:
+        <span id="missionTimer">120s</span>
+    </p>
+
+    <p>
+        CHECKPOINT:
+        <span id="missionCheckpoint">1 / 4</span>
+    </p>
+
+    <p>
+        POINTS:
+        <span id="missionPoints">0</span>
+    </p>
+
+    <p id="missionStatus">RACE STARTED!</p>
 
 </div>
 
 <!-- GAME -->
- <!-- RACING MISSION HUD -->
-
-<div id="missionPanel" style="
-    display:none;
-    position:fixed;
-    top:100px;
-    left:20px;
-    z-index:500;
-    background:rgba(0,0,0,0.85);
-    color:white;
-    padding:18px;
-    border:2px solid #00ccff;
-    border-radius:12px;
-    font-family:Arial;
-">
-
-    <h2>CITY SPRINT</h2>
-
-    <p>TIME:
-        <span id="missionTimer">120s</span>
-    </p>
-
-    <p>CHECKPOINT:
-        <span id="missionCheckpoint">1 / 4</span>
-    </p>
-
-    <p>POINTS:
-        <span id="missionPoints">0</span>
-    </p>
-
-    <p id="missionStatus">READY!</p>
-
-</div>
 
 <script type="module" src="./game.js"></script>
 
 <!-- MENU FUNCTIONS -->
 
 <script>
-// RACING MISSIONS BUTTON
 
-document.getElementById("missionButton")
-.addEventListener("click", function() {
-
-    if (typeof window.startCitySprint === "function") {
-
-        startScreen.style.display = "none";
-
-        garagePanel.style.display = "none";
-        settingsPanel.style.display = "none";
-
-        window.startCitySprint();
-
-    } else {
-
-        alert("Game is still loading!");
-
-    }
-
-});
 const startScreen =
 document.getElementById("startScreen");
 
@@ -632,7 +677,7 @@ const carNames = {
     ferrari: "FERRARI 488"
 };
 
-/* GARAGE SELECTION */
+/* GARAGE */
 
 function selectGarageCar(type) {
 
@@ -642,40 +687,36 @@ function selectGarageCar(type) {
         "SELECTED: " + carNames[type];
 
     if (typeof window.selectCar === "function") {
-
         window.selectCar(type);
-
     } else {
-
         alert("Game is still loading. Please try again.");
-
     }
 }
 
 window.selectGarageCar = selectGarageCar;
 
-
-/* MOBILE LANDSCAPE MODE */
+/* LANDSCAPE */
 
 function requestLandscapeMode() {
 
-    // Call both APIs directly from the Play button tap.
-    // Some browsers require fullscreen before allowing orientation lock.
-
-    const fullscreenRequest = document.documentElement.requestFullscreen
+    const fullscreenRequest =
+        document.documentElement.requestFullscreen
         ? document.documentElement.requestFullscreen()
         : Promise.resolve();
 
-    const orientationRequest = screen.orientation &&
+    const orientationRequest =
+        screen.orientation &&
         typeof screen.orientation.lock === "function"
         ? screen.orientation.lock("landscape")
         : Promise.resolve();
 
-    Promise.allSettled([fullscreenRequest, orientationRequest]);
+    Promise.allSettled([
+        fullscreenRequest,
+        orientationRequest
+    ]);
 }
 
-
-/* PLAY GAME */
+/* PLAY */
 
 document.getElementById("playButton")
 .addEventListener("click", function() {
@@ -706,7 +747,6 @@ document.getElementById("playButton")
         if (progress >= 100) {
 
             clearInterval(loadingTimer);
-
             loadingScreen.style.display = "none";
 
         }
@@ -715,6 +755,27 @@ document.getElementById("playButton")
 
 });
 
+/* RACING MISSIONS */
+
+document.getElementById("missionButton")
+.addEventListener("click", function() {
+
+    startScreen.style.display = "none";
+    garagePanel.style.display = "none";
+    settingsPanel.style.display = "none";
+
+    if (typeof window.startCitySprint === "function") {
+
+        window.startCitySprint();
+
+    } else {
+
+        startScreen.style.display = "flex";
+        alert("Game is still loading!");
+
+    }
+
+});
 
 /* GARAGE */
 
@@ -734,7 +795,6 @@ document.getElementById("garageBackButton")
 
 });
 
-
 /* SETTINGS */
 
 document.getElementById("settingsButton")
@@ -753,19 +813,14 @@ document.getElementById("settingsBackButton")
 
 });
 
-
 /* NIGHT MODE */
 
 function changeNightMode() {
 
     if (typeof window.toggleNightMode === "function") {
-
         window.toggleNightMode();
-
     } else {
-
         alert("Night mode function was not found!");
-
     }
 
 }
@@ -775,7 +830,6 @@ document.getElementById("nightButtonMenu")
 
 document.getElementById("nightButtonSettings")
 .addEventListener("click", changeNightMode);
-
 
 /* EXIT */
 
@@ -787,112 +841,6 @@ document.getElementById("exitButton")
 });
 
 </script>
-<!-- RACING MISSION HUD -->
-
-<div id="missionPanel" style="
-display:none;
-position:fixed;
-top:120px;
-left:20px;
-z-index:100;
-background:rgba(0,0,0,0.85);
-color:white;
-padding:18px;
-border:2px solid #00ffff;
-border-radius:12px;
-font-family:Arial;
-">
-
-<h2>🏁 CITY SPRINT</h2>
-
-<p>TIME: <span id="missionTimer">120s</span></p>
-
-<p>CHECKPOINT:
-<span id="missionCheckpoint">1 / 4</span></p>
-
-<p>POINTS:
-<span id="missionPoints">0</span></p>
-
-<p id="missionStatus">RACE STARTED!</p>
-
-</div>
 
 </body>
-
-<style>
-/* ==============================
-   BUGATTI DASHBOARD CSS
-============================== */
-
-#carDashboard {
-    position: fixed;
-    top: 15px;
-    right: 15px;
-    z-index: 50;
-
-    display: flex;
-    gap: 8px;
-    padding: 10px;
-
-    background: rgba(0, 8, 20, 0.85);
-    border: 1px solid #168cff;
-    border-radius: 12px;
-
-    color: white;
-    font-family: Arial, sans-serif;
-}
-
-.dashboardBox {
-    min-width: 65px;
-    text-align: center;
-}
-
-.dashboardLabel {
-    color: #168cff;
-    font-size: 10px;
-    font-weight: bold;
-    margin-bottom: 5px;
-}
-
-.dashboardBox span,
-#gearValue {
-    font-size: 22px;
-    font-weight: bold;
-}
-
-.dashboardBox small {
-    font-size: 9px;
-    color: #aaa;
-}
-
-#nitroStatus {
-    color: #00eaff;
-    font-size: 10px;
-    font-weight: bold;
-    align-self: center;
-}
-
-/* MOBILE SCREEN */
-
-@media (max-width: 600px) {
-
-    #carDashboard {
-        top: 5px;
-        right: 5px;
-        gap: 5px;
-        padding: 6px;
-    }
-
-    .dashboardBox {
-        min-width: 48px;
-    }
-
-    .dashboardBox span,
-    #gearValue {
-        font-size: 16px;
-    }
-}
-
-</style>
-
 </html>
