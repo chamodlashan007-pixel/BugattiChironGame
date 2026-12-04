@@ -106,6 +106,12 @@ h1 {
     transform: translateX(8px);
 }
 
+.backMenuButton {
+    margin: 20px auto 0;
+    border-color: #00eaff;
+    background: rgba(0, 140, 255, 0.25);
+}
+
 #exitButton {
     border-color: #ff4444;
 }
@@ -149,6 +155,24 @@ h1 {
     margin: 15px;
 }
 
+.carShopBox {
+    border: 1px solid #00d9ff;
+    padding: 14px;
+    margin: 14px auto;
+    max-width: 520px;
+    background: rgba(5, 16, 36, 0.75);
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0, 217, 255, 0.2);
+}
+
+.carShopTitle {
+    color: #00eaff;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
 .carOption {
     border: 1px solid #168cff;
     padding: 12px;
@@ -160,6 +184,13 @@ h1 {
 
 .carOption h3 {
     margin: 8px;
+}
+
+.carPrice {
+    color: #ffd700;
+    font-weight: bold;
+    font-size: 14px;
+    margin: 6px 0;
 }
 
 .carOption .menuButton {
@@ -338,6 +369,26 @@ h1 {
     font-weight: bold;
 }
 
+#ingameMenuButton {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 60;
+    padding: 10px 14px;
+    border: 1px solid #168cff;
+    border-radius: 10px;
+    background: rgba(0, 15, 35, 0.85);
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+#ingameMenuButton:hover {
+    background: #0875e8;
+}
+
 /* MOBILE */
 
 @media (max-width: 600px) {
@@ -435,6 +486,8 @@ h1 {
 
 <body>
 
+<button id="ingameMenuButton" type="button">← MAIN MENU</button>
+
 <!-- MAIN MENU -->
 
 <div id="startScreen">
@@ -485,40 +538,49 @@ h1 {
 
     <div class="panelContent">
 
-        <h2>SELECT YOUR CAR</h2>
+        <h2>GARAGE</h2>
 
-        <div class="carOption">
-            <h3>🔵 BUGATTI CHIRON</h3>
+        <div class="carShopBox">
 
-            <button class="menuButton"
-            onclick="selectGarageCar('bugatti')">
-                SELECT BUGATTI
-            </button>
-        </div>
+            <div class="carShopTitle">🚗 CAR SHOP</div>
 
-        <div class="carOption">
-            <h3>🟡 LAMBORGHINI AVENTADOR</h3>
+            <div class="carOption">
+                <h3>🔵 BUGATTI</h3>
+                <div class="carPrice">FREE</div>
 
-            <button class="menuButton"
-            onclick="selectGarageCar('lamborghini')">
-                SELECT LAMBORGHINI
-            </button>
-        </div>
+                <button class="menuButton"
+                onclick="selectGarageCar('bugatti')">
+                    SELECT
+                </button>
+            </div>
 
-        <div class="carOption">
-            <h3>🔴 FERRARI 488</h3>
+            <div class="carOption">
+                <h3>🟡 LAMBORGHINI</h3>
+                <div class="carPrice">🪙 2500</div>
 
-            <button class="menuButton"
-            onclick="selectGarageCar('ferrari')">
-                SELECT FERRARI
-            </button>
+                <button class="menuButton"
+                onclick="selectGarageCar('lamborghini')">
+                    BUY / SELECT
+                </button>
+            </div>
+
+            <div class="carOption">
+                <h3>🔴 FERRARI</h3>
+                <div class="carPrice">🪙 5000</div>
+
+                <button class="menuButton"
+                onclick="selectGarageCar('ferrari')">
+                    BUY / SELECT
+                </button>
+            </div>
+
         </div>
 
         <p id="selectedCarText">
             SELECTED: BUGATTI CHIRON
         </p>
 
-        <button class="menuButton" id="garageBackButton">
+        <button class="menuButton backMenuButton" id="garageBackButton">
             ← BACK
         </button>
 
@@ -540,7 +602,7 @@ h1 {
             🌙 TOGGLE NIGHT MODE
         </button>
 
-        <button class="menuButton" id="settingsBackButton">
+        <button class="menuButton backMenuButton" id="settingsBackButton">
             ← BACK
         </button>
 
@@ -660,6 +722,9 @@ document.getElementById("garagePanel");
 const settingsPanel =
 document.getElementById("settingsPanel");
 
+const missionPanel =
+document.getElementById("missionPanel");
+
 const loadingScreen =
 document.getElementById("loadingScreen");
 
@@ -676,6 +741,19 @@ const carNames = {
     lamborghini: "LAMBORGHINI AVENTADOR",
     ferrari: "FERRARI 488"
 };
+
+function goToMainMenu() {
+    if (typeof window.stopMission === "function") {
+        window.stopMission();
+    }
+    garagePanel.style.display = "none";
+    settingsPanel.style.display = "none";
+    missionPanel.style.display = "none";
+    loadingScreen.style.display = "none";
+    startScreen.style.display = "flex";
+}
+
+window.goToMainMenu = goToMainMenu;
 
 /* GARAGE */
 
@@ -777,6 +855,9 @@ document.getElementById("missionButton")
 
 });
 
+document.getElementById("ingameMenuButton")
+.addEventListener("click", goToMainMenu);
+
 /* GARAGE */
 
 document.getElementById("garageButton")
@@ -788,12 +869,7 @@ document.getElementById("garageButton")
 });
 
 document.getElementById("garageBackButton")
-.addEventListener("click", function() {
-
-    garagePanel.style.display = "none";
-    startScreen.style.display = "flex";
-
-});
+.addEventListener("click", goToMainMenu);
 
 /* SETTINGS */
 
@@ -806,12 +882,7 @@ document.getElementById("settingsButton")
 });
 
 document.getElementById("settingsBackButton")
-.addEventListener("click", function() {
-
-    settingsPanel.style.display = "none";
-    startScreen.style.display = "flex";
-
-});
+.addEventListener("click", goToMainMenu);
 
 /* NIGHT MODE */
 
