@@ -3,7 +3,9 @@
 
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="screen-orientation" content="landscape">
+<meta name="x5-orientation" content="landscape">
 
 <title>BUGATTI CHIRON CITY DRIVE</title>
 
@@ -31,6 +33,45 @@ canvas {
     height: 100%;
     display: block;
     touch-action: none;
+}
+
+/* PORTRAIT ROTATE OVERLAY FOR MOBILE */
+
+#rotateScreenOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(3, 8, 23, 0.96);
+    color: white;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+}
+
+#rotateScreenOverlay .rotateIcon {
+    font-size: 64px;
+    margin-bottom: 18px;
+    animation: phoneTilt 1.6s infinite ease-in-out;
+}
+
+@keyframes phoneTilt {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-90deg); }
+}
+
+#rotateScreenOverlay h2 {
+    color: #168cff;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+#rotateScreenOverlay p {
+    color: #b8c7df;
+    margin-bottom: 20px;
+    font-size: 14px;
 }
 
 /* MAIN MENU */
@@ -389,6 +430,14 @@ h1 {
     background: #0875e8;
 }
 
+/* MOBILE PORTRAIT DETECTION */
+
+@media screen and (max-width: 900px) and (orientation: portrait) {
+    #rotateScreenOverlay {
+        display: flex;
+    }
+}
+
 /* MOBILE */
 
 @media (max-width: 600px) {
@@ -425,6 +474,10 @@ h1 {
 /* MOBILE LANDSCAPE */
 
 @media (max-width: 900px) and (orientation: landscape) {
+
+    #rotateScreenOverlay {
+        display: none !important;
+    }
 
     #startScreen {
         padding: 3% 6%;
@@ -485,6 +538,17 @@ h1 {
 </head>
 
 <body>
+
+<!-- MOBILE ROTATE OVERLAY -->
+
+<div id="rotateScreenOverlay">
+    <div class="rotateIcon">📱</div>
+    <h2>ROTATE YOUR PHONE</h2>
+    <p>Please turn your phone sideways to play in Landscape mode.</p>
+    <button class="menuButton" id="forceLandscapeBtn" type="button" style="margin: 0 auto;">
+        ↻ SWITCH TO LANDSCAPE
+    </button>
+</div>
 
 <button id="ingameMenuButton" type="button">← MAIN MENU</button>
 
@@ -773,26 +837,46 @@ function selectGarageCar(type) {
 
 window.selectGarageCar = selectGarageCar;
 
-/* LANDSCAPE */
+/* LANDSCAPE AUTO-LOCK */
 
-function requestLandscapeMode() {
-
-    const fullscreenRequest =
-        document.documentElement.requestFullscreen
-        ? document.documentElement.requestFullscreen()
-        : Promise.resolve();
-
-    const orientationRequest =
-        screen.orientation &&
-        typeof screen.orientation.lock === "function"
-        ? screen.orientation.lock("landscape")
-        : Promise.resolve();
-
-    Promise.allSettled([
-        fullscreenRequest,
-        orientationRequest
-    ]);
+function isMobileDevice() {
+    return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
+        || window.innerWidth <= 900;
 }
+
+async function requestLandscapeMode() {
+    if (!isMobileDevice()) return;
+
+    try {
+        const docEl = document.documentElement;
+        if (!document.fullscreenElement) {
+            if (docEl.requestFullscreen) {
+                await docEl.requestFullscreen();
+            } else if (docEl.webkitRequestFullscreen) {
+                await docEl.webkitRequestFullscreen();
+            }
+        }
+    } catch (e) {}
+
+    try {
+        if (screen.orientation && typeof screen.orientation.lock === "function") {
+            await screen.orientation.lock("landscape");
+        }
+    } catch (e) {}
+}
+
+window.addEventListener("load", function() {
+    requestLandscapeMode();
+});
+
+document.addEventListener("pointerdown", function autoRotateOnFirstTap() {
+    requestLandscapeMode();
+}, { once: true });
+
+document.getElementById("forceLandscapeBtn")
+.addEventListener("click", function() {
+    requestLandscapeMode();
+});
 
 /* PLAY */
 
@@ -837,6 +921,8 @@ document.getElementById("playButton")
 
 document.getElementById("missionButton")
 .addEventListener("click", function() {
+
+    requestLandscapeMode();
 
     startScreen.style.display = "none";
     garagePanel.style.display = "none";
